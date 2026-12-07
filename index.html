@@ -586,6 +586,378 @@ canvas{
     height:17px!important;
   }
 }
+  /* ===== Mobile hard fix v3: منع أي خروج خارج الشاشة ===== */
+@media (max-width:720px){
+  html,
+  body{
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+
+  body{
+    position:relative;
+  }
+
+  .app{
+    width:100%!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    padding-inline:8px!important;
+    padding-top:14px!important;
+  }
+
+  header{
+    width:100%!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:8px!important;
+  }
+
+  .title{
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+
+  .title h1{
+    font-size:1.08rem!important;
+    line-height:1.35!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+
+  .title p{
+    font-size:.72rem!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+
+  .tools{
+    display:flex!important;
+    gap:6px!important;
+    max-width:96px!important;
+    overflow:hidden!important;
+  }
+
+  .tools .icon{
+    width:42px!important;
+    height:42px!important;
+    min-width:42px!important;
+    border-radius:14px!important;
+  }
+
+  .quick{
+    width:100%!important;
+    max-width:100%!important;
+    display:grid!important;
+    grid-template-columns:74px minmax(0,1fr)!important;
+    gap:7px!important;
+    padding:7px!important;
+    overflow:hidden!important;
+  }
+
+  .quick input{
+    width:100%!important;
+    min-width:0!important;
+    height:46px!important;
+    font-size:.84rem!important;
+  }
+
+  .quick .primary{
+    width:74px!important;
+    min-width:0!important;
+    height:46px!important;
+    min-height:46px!important;
+    padding:0!important;
+    font-size:.82rem!important;
+  }
+
+  .layout,
+  .side,
+  .days,
+  .card,
+  .day{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+
+  .progress-card{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 76px!important;
+    gap:10px!important;
+    padding:14px!important;
+    align-items:center!important;
+  }
+
+  .ring{
+    grid-column:2!important;
+    width:70px!important;
+    height:70px!important;
+  }
+
+  .ring strong{
+    font-size:.95rem!important;
+  }
+
+  .progress-info{
+    grid-column:1!important;
+    grid-row:1!important;
+    min-width:0!important;
+    text-align:right!important;
+  }
+
+  .progress-info h2{
+    font-size:.9rem!important;
+    white-space:nowrap!important;
+  }
+
+  .progress-info p{
+    font-size:.72rem!important;
+    white-space:nowrap!important;
+  }
+
+  .meter{
+    width:100%!important;
+  }
+
+  .daystrip{
+    width:100%!important;
+    max-width:100%!important;
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    gap:4px!important;
+    overflow:hidden!important;
+    padding:5px!important;
+    border-radius:18px!important;
+  }
+
+  .day-button{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding:7px 2px!important;
+    border-radius:13px!important;
+    overflow:hidden!important;
+    font-size:.58rem!important;
+    line-height:1.2!important;
+  }
+
+  .day-button span,
+  .day-button small{
+    width:100%!important;
+    display:block!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:clip!important;
+    text-align:center!important;
+  }
+
+  .day-button small{
+    font-size:.52rem!important;
+  }
+
+  .day-button.selected{
+    transform:none!important;
+  }
+
+  .day{
+    padding:13px!important;
+    border-width:2px!important;
+    border-radius:20px!important;
+  }
+
+  .day-head{
+    width:100%!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:8px!important;
+  }
+
+  .day-title{
+    min-width:0!important;
+    overflow:hidden!important;
+    font-size:1rem!important;
+    flex-wrap:wrap!important;
+  }
+
+  .today-badge{
+    font-size:.62rem!important;
+    padding:1px 7px!important;
+  }
+
+  .percent{
+    font-size:.8rem!important;
+    white-space:nowrap!important;
+  }
+
+  .tasks{
+    width:100%!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+
+  .task{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    display:grid!important;
+    grid-template-columns:40px minmax(0,1fr) 34px!important;
+    gap:4px!important;
+    padding:5px!important;
+    overflow:hidden!important;
+  }
+
+  .check{
+    width:40px!important;
+    height:40px!important;
+  }
+
+  .task-main{
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+
+  .task-text{
+    max-width:100%!important;
+    font-size:.86rem!important;
+    line-height:1.5!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  .task-meta{
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+
+  .mini{
+    font-size:.55rem!important;
+    padding:1px 5px!important;
+  }
+
+  .more{
+    width:34px!important;
+    height:34px!important;
+    min-width:34px!important;
+  }
+
+  .add-row{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    display:grid!important;
+    grid-template-columns:44px minmax(0,1fr)!important;
+    gap:7px!important;
+    overflow:hidden!important;
+    direction:ltr!important;
+  }
+
+  .add-row input{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:44px!important;
+    font-size:.84rem!important;
+    direction:rtl!important;
+    text-align:right!important;
+    grid-column:2!important;
+  }
+
+  .add-row button{
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    border-radius:13px!important;
+    grid-column:1!important;
+  }
+
+  .bottom-nav{
+    width:100%!important;
+    max-width:100%!important;
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:3px!important;
+    padding:5px 4px calc(5px + var(--safe-bottom))!important;
+    overflow:hidden!important;
+  }
+
+  .bottom-nav button{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:54px!important;
+    padding:4px 1px!important;
+    font-size:.5rem!important;
+    line-height:1.15!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+  }
+
+  .bottom-nav button svg{
+    width:17px!important;
+    height:17px!important;
+    min-width:17px!important;
+  }
+
+  .bottom-nav .main-action{
+    min-height:58px!important;
+    border-radius:16px!important;
+  }
+
+  .dialog{
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+
+  .dialog-actions{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+
+  .fields-2{
+    grid-template-columns:1fr!important;
+  }
+
+  canvas{
+    max-width:100%!important;
+  }
+}
+
+@media (max-width:390px){
+  .app{
+    padding-inline:6px!important;
+  }
+
+  .daystrip{
+    gap:3px!important;
+    padding:4px!important;
+  }
+
+  .day-button{
+    font-size:.52rem!important;
+    padding-inline:1px!important;
+  }
+
+  .day-button small{
+    font-size:.48rem!important;
+  }
+
+  .quick{
+    grid-template-columns:66px minmax(0,1fr)!important;
+  }
+
+  .quick .primary{
+    width:66px!important;
+    font-size:.76rem!important;
+  }
+}
 </style>
 </head>
 <body>
