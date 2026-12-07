@@ -3294,7 +3294,7 @@ document.addEventListener('click',event=>{
     return;
   }
 
-  const accentButton=event.target.closest('[data-accent]');
+  const accentButton=event.target.closest('.color-choice[data-accent]');
   if(accentButton){
     state.settings.accent=accentButton.dataset.accent;
     saveState();
