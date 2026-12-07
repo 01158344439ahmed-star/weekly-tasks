@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weekly-tasks-pwa-v13';
+const CACHE_NAME = 'weekly-tasks-pwa-v17';
 
 const APP_FILES = [
   './',
