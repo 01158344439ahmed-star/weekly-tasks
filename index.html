@@ -333,6 +333,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
     <div class="setting-row"><div><strong>سجل الجلسات</strong><span>عرض أو حذف جلسات الوقت</span></div><button class="secondary" id="openSessionsButton">فتح</button></div>
     <div class="setting-row"><div><strong>النسخ الاحتياطية</strong><span>آخر 7 نسخ محلية</span></div><button class="secondary" id="openBackupsButton">فتح</button></div>
     <div class="setting-row"><div><strong>المظهر</strong><span>فاتح أو داكن</span></div><button class="secondary" id="moreThemeButton">تبديل</button></div>
+    <div class="setting-row"><div><strong>فحص التطبيق</strong><span>تأكد أن كل شيء سليم</span></div><button class="secondary" id="selfCheckButton">فحص</button></div>
     <div class="setting-row">
       <div><strong>اللون الأساسي</strong><span>اختر ستايل التطبيق</span></div>
       <div class="palette">
@@ -582,6 +583,7 @@ document.getElementById('exportButton').onclick=exportData;
 document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''};
 document.getElementById('clearDataButton').onclick=clearData;
+  document.getElementById('selfCheckButton').onclick=()=>{alert(window.__selfCheck())};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
 setInterval(()=>{const a=activeTimer();if(!a)return;const f=findTask(a.taskId);if(!f){setActiveTimer(null);renderActiveTimer();return}renderActiveTimer();const line=document.querySelector(`[data-task-id="${a.taskId}"] .task-time-line span`);if(line)line.textContent='يعمل الآن: '+fmtTimer(taskSeconds(f.task));const today=dateKey(new Date());document.getElementById('todayTimeStat').textContent=compact(dayTime(today));const ts=tasksFor(selectedDate),done=ts.filter(t=>t.done).length,pct=ts.length?Math.round(done/ts.length*100):0;document.getElementById('dayMetrics').innerHTML=(selectedDate===today?'<span class="metric-pill today-tag">اليوم</span>':'')+`<span class="metric-pill">${ts.length?pct+'%':'—'}</span><span class="metric-pill">⏱ ${compact(dayTime(selectedDate))}</span>`},1000);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installButton').classList.add('show')});
@@ -610,6 +612,45 @@ document.getElementById('updateNowButton').onclick=()=>{
 };
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(state.settings.theme==='auto')applyAppearance()});
 (function autoBackup(){const k='weekly_tasks_last_auto_backup_v22',today=dateKey(new Date());if(localStorage.getItem(k)!==today){saveBackup();localStorage.setItem(k,today)}})();
+  /* === 1. استمرار المؤقت بعد إغلاق التطبيق === */
+(function timerRecovery(){
+  const a=activeTimer();
+  if(!a)return;
+  const f=findTask(a.taskId);
+  if(!f){setActiveTimer(null);return}
+  const elapsed=Math.floor((Date.now()-a.startedAt)/1000);
+  if(elapsed>6*3600){
+    const keep=confirm('المؤقت كان شغالًا '+fmtDuration(elapsed)+' وأنت خارج التطبيق.\n\nاضغط «موافق» لحفظ الوقت، أو «إلغاء» لتجاهله.');
+    if(keep){stopTimer(true)}else{setActiveTimer(null)}
+    render();
+  }
+})();
+
+/* === 2. سجل الأخطاء داخل التطبيق === */
+window.addEventListener('error',function(ev){
+  try{
+    const log=JSON.parse(localStorage.getItem('weekly_tasks_errors')||'[]');
+    log.unshift({msg:String(ev.message||''),src:String(ev.filename||''),line:ev.lineno||0,at:Date.now()});
+    localStorage.setItem('weekly_tasks_errors',JSON.stringify(log.slice(0,20)));
+  }catch(e){}
+});
+
+/* === 3. فحص سريع + نسخة قبل التحديث === */
+window.__selfCheck=function(){
+  const results=[];
+  try{localStorage.setItem('__t','1');localStorage.removeItem('__t');results.push('التخزين: سليم')}catch(e){results.push('التخزين: خطأ')}
+  results.push('المهام: '+allTasks().length);
+  results.push('النسخ الاحتياطية: '+listBackups().length);
+  results.push('الجلسات: '+((state.sessions||[]).length));
+  results.push('المؤقت الجاري: '+(activeTimer()?'نعم':'لا'));
+  const errs=(()=>{try{return JSON.parse(localStorage.getItem('weekly_tasks_errors')||'[]')}catch(e){return[]}})();
+  results.push('أخطاء مسجلة: '+errs.length);
+  return results.join('\n');
+};
+window.addEventListener('beforeunload',function(){
+  const k='weekly_tasks_last_session_backup',now=Date.now();
+  try{if(now-Number(localStorage.getItem(k)||0)>3600000){saveBackup();localStorage.setItem(k,String(now))}}catch(e){}
+});
 applyAppearance();render();
 })();
 </script>
