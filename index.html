@@ -146,6 +146,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .subtask{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;gap:5px;padding:5px 0}.subtask input[type="checkbox"]{width:18px;height:18px}.subtask span{overflow-wrap:anywhere;font-size:.72rem}.subtask button{width:30px;height:30px;color:var(--danger)}
 .subtask-add{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;margin-top:5px}.subtask-add input{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 9px;background:var(--surface2);outline:none}.subtask-add input:focus{border-color:var(--primary)}.subtask-add button{width:40px;height:40px;border-radius:10px;color:#fff;background:var(--primary)}
 .update-bar{position:fixed;top:0;right:0;left:0;z-index:200;display:none;align-items:center;justify-content:space-between;gap:10px;padding:calc(9px + var(--safe-top)) 14px 9px;color:#fff;background:var(--success);font-size:.72rem;font-weight:800;box-shadow:var(--shadow2)}.update-bar.show{display:flex}.update-bar button{flex:none;min-height:32px;padding:0 12px;border-radius:9px;color:var(--success);background:#fff;font-size:.68rem;font-weight:800}
+.alert-bar{position:fixed;top:0;right:0;left:0;z-index:210;display:none;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + var(--safe-top)) 14px 10px;color:#fff;background:var(--warning);font-size:.72rem;font-weight:800;box-shadow:var(--shadow2)}.alert-bar.show{display:flex}.alert-bar button{flex:none;min-height:32px;padding:0 12px;border-radius:9px;color:#fff;background:rgba(255,255,255,.25);font-size:.68rem;font-weight:800}
 .toast{position:fixed;left:50%;bottom:calc(79px + var(--safe-bottom));z-index:160;width:max-content;max-width:calc(100% - 24px);padding:9px 12px;display:flex;align-items:center;gap:9px;overflow:hidden;border-radius:99px;color:var(--bg);background:var(--ink);font-size:.7rem;font-weight:700;white-space:nowrap;text-overflow:ellipsis;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast button{padding:4px 9px;border-radius:99px;color:var(--primary);background:var(--bg);font-size:.65rem;font-weight:800}
 .install{position:fixed;right:12px;bottom:calc(80px + var(--safe-bottom));left:12px;z-index:55;display:none;min-height:46px;border-radius:14px;color:#fff;background:var(--primary);font-size:.76rem;font-weight:800;box-shadow:var(--shadow2)}.install.show{display:block}
 @media(min-width:600px){.app{padding-inline:16px}.modal{align-items:center;padding:16px}.dialog{width:min(580px,calc(100% - 32px));padding:20px;border-radius:22px}.handle{display:none}}
@@ -333,6 +334,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
     <div class="setting-row"><div><strong>سجل الجلسات</strong><span>عرض أو حذف جلسات الوقت</span></div><button class="secondary" id="openSessionsButton">فتح</button></div>
     <div class="setting-row"><div><strong>النسخ الاحتياطية</strong><span>آخر 7 نسخ محلية</span></div><button class="secondary" id="openBackupsButton">فتح</button></div>
     <div class="setting-row"><div><strong>المظهر</strong><span>فاتح أو داكن</span></div><button class="secondary" id="moreThemeButton">تبديل</button></div>
+    <div class="setting-row"><div><strong>الإصدار 26</strong><span>فحص التحديثات وسلامة التطبيق</span></div><button class="secondary" id="versionCheckButton">فحص</button></div>
     <div class="setting-row"><div><strong>فحص التطبيق</strong><span>تأكد أن كل شيء سليم</span></div><button class="secondary" id="selfCheckButton">فحص</button></div>
     <div class="setting-row">
       <div><strong>اللون الأساسي</strong><span>اختر ستايل التطبيق</span></div>
@@ -357,6 +359,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
   <button id="updateNowButton">تحديث الآن</button>
 </div>
 
+  <div class="alert-bar" id="alertBar"><span id="alertMsg">—</span><button id="alertClose">حسنًا</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -651,6 +654,71 @@ window.addEventListener('beforeunload',function(){
   const k='weekly_tasks_last_session_backup',now=Date.now();
   try{if(now-Number(localStorage.getItem(k)||0)>3600000){saveBackup();localStorage.setItem(k,String(now))}}catch(e){}
 });
+  /* ===== v26: فحص تلقائي + نسخة قبل التحديث + حماية التبويبات ===== */
+(function v26(){
+  function showAlert(msg){
+    document.getElementById('alertMsg').textContent=msg;
+    document.getElementById('alertBar').classList.add('show');
+  }
+  document.getElementById('alertClose').onclick=function(){
+    document.getElementById('alertBar').classList.remove('show');
+  };
+
+  /* 1. نسخة احتياطية تلقائية قبل ضغط "تحديث الآن" */
+  const updateBtn=document.getElementById('updateNowButton');
+  if(updateBtn)updateBtn.addEventListener('click',function(){try{saveBackup()}catch(e){}},true);
+
+  /* 2. فحص تلقائي */
+  function runCheck(){
+    const problems=[];
+    try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){problems.push('التخزين لا يعمل، لن تُحفظ بياناتك')}
+    if(!state||typeof state.days!=='object')problems.push('بيانات المهام غير سليمة');
+    const a=activeTimer();
+    if(a){
+      if(!findTask(a.taskId)){setActiveTimer(null);problems.push('تم إلغاء مؤقت كانت مهمته محذوفة')}
+      else{
+        const el=Math.floor((Date.now()-a.startedAt)/1000);
+        if(el>6*3600)problems.push('مؤقت شغال من '+fmtDuration(el)+'، راجع الوقت قبل حفظه');
+      }
+    }
+    return problems;
+  }
+  const startup=runCheck();
+  if(startup.length)showAlert(startup[0]);
+
+  /* 3. تنبيه لو التطبيق مفتوح في أكثر من نافذة */
+  if('BroadcastChannel' in window){
+    const ch=new BroadcastChannel('weekly_tasks_tabs');
+    const me=Math.random().toString(36).slice(2);
+    ch.onmessage=function(e){
+      const m=e.data||{};
+      if(m.from===me)return;
+      if(m.type==='hello')ch.postMessage({type:'present',from:me});
+      if(m.type==='present')showAlert('التطبيق مفتوح في نافذة أخرى. أغلق إحداهما لتجنب تعارض البيانات.');
+    };
+    ch.postMessage({type:'hello',from:me});
+  }
+
+  /* لو نافذة ثانية غيّرت البيانات، حمّلها بدل ما نكتب فوقها */
+  window.addEventListener('storage',function(e){
+    if(e.key===STORE){state=loadState();render()}
+  });
+
+  /* 4. طلب تخزين دائم حتى لا يمسح المتصفح بياناتك عند امتلاء المساحة */
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+
+  /* زر الفحص في المزيد */
+  const vb=document.getElementById('versionCheckButton');
+  if(vb)vb.onclick=async function(){
+    const p=runCheck();
+    try{
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg)await reg.update();
+    }catch(e){}
+    if(p.length)showAlert(p[0]);
+    else toast('الإصدار 26: كل شيء سليم، ولا يوجد تحديث جديد حاليًا');
+  };
+})();
 applyAppearance();render();
 })();
 </script>
