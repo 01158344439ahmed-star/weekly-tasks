@@ -153,6 +153,72 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 @media(max-width:390px){.app{padding-inline:7px}.brand-mark{width:38px;height:38px}.title h1{font-size:.98rem}.icon-btn{width:38px;height:38px;min-width:38px}.quick{grid-template-columns:minmax(0,1fr) 62px}.summary{padding:12px;grid-template-columns:minmax(0,1fr) 54px}.ring{width:54px;height:54px}.task{grid-template-columns:38px minmax(0,1fr) 36px 32px}.task-time-button{width:36px;height:36px}.task-menu{width:32px;height:32px}.two-fields,.actions.three{grid-template-columns:1fr}}
 @media(max-width:340px){.bottom-nav button{font-size:.45rem}.bottom-nav svg{width:17px;height:17px}.task{grid-template-columns:36px minmax(0,1fr) 34px 30px}.task-time-button{width:34px;height:34px}.task-menu{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  /* ===== v27: تحسينات الوقت والتكرار والمشروعات ===== */
+.repeat-badge{
+  color:var(--primary);
+  background:var(--soft)
+}
+
+.quick-project{
+  width:auto;
+  max-width:125px;
+  height:25px;
+  padding:0 7px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  outline:none;
+  color:var(--muted);
+  background:var(--surface);
+  font-size:.56rem;
+  font-weight:700
+}
+
+.quick-project:focus{
+  border-color:var(--primary)
+}
+
+.session-actions{
+  display:flex;
+  flex:none;
+  gap:5px
+}
+
+.session-actions button{
+  min-height:32px;
+  padding:0 9px;
+  border-radius:9px;
+  font-size:.63rem;
+  font-weight:800
+}
+
+.session-edit{
+  color:var(--primary);
+  background:var(--soft)
+}
+
+.session-delete{
+  color:var(--danger);
+  background:color-mix(in srgb,var(--danger) 13%,transparent)
+}
+
+.v27-note{
+  padding:8px 10px;
+  margin-bottom:11px;
+  border-radius:12px;
+  color:var(--muted);
+  background:var(--surface2);
+  font-size:.64rem
+}
+
+@media(max-width:390px){
+  .quick-project{
+    max-width:100px
+  }
+
+  .session-actions{
+    flex-direction:column
+  }
+}
 </style>
 </head>
 <body>
@@ -718,6 +784,500 @@ window.addEventListener('beforeunload',function(){
     if(p.length)showAlert(p[0]);
     else toast('الإصدار 26: كل شيء سليم، ولا يوجد تحديث جديد حاليًا');
   };
+})();
+  /* ===== v27: تعديل الوقت + التكرار + ربط المشروع السريع ===== */
+(function v27(){
+
+  /* ---------- إضافة حقول التكرار والوقت اليدوي لنافذة المهمة ---------- */
+  const starButton=document.getElementById('starTaskButton');
+
+  if(starButton && !document.getElementById('taskRepeat')){
+    const starField=starButton.closest('.field');
+
+    starField.insertAdjacentHTML('beforebegin',`
+      <div class="two-fields" id="v27TaskFields">
+        <div class="field">
+          <label for="taskRepeat">تكرار المهمة</label>
+          <select id="taskRepeat">
+            <option value="">بدون تكرار</option>
+            <option value="daily">يوميًا</option>
+            <option value="weekly">أسبوعيًا</option>
+            <option value="workdays">الأحد إلى الخميس</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="taskManualMinutes">إضافة وقت يدوي</label>
+          <input
+            id="taskManualMinutes"
+            type="number"
+            min="0"
+            max="1440"
+            step="1"
+            inputmode="numeric"
+            placeholder="بالدقائق">
+        </div>
+      </div>
+
+      <div class="v27-note">
+        الوقت اليدوي يُضاف كجلسة مستقلة ويظهر داخل التحليل وسجل الجلسات.
+      </div>
+    `);
+  }
+
+  /* ---------- فتح نافذة المهمة مع تحميل إعداد التكرار ---------- */
+  const originalOpenTaskDialog=openTaskDialog;
+
+  openTaskDialog=function(id=null){
+    originalOpenTaskDialog(id);
+
+    const found=id ? findTask(id) : null;
+    const repeatInput=document.getElementById('taskRepeat');
+    const manualInput=document.getElementById('taskManualMinutes');
+
+    if(repeatInput){
+      repeatInput.value=found ? (found.task.repeat || '') : '';
+    }
+
+    if(manualInput){
+      manualInput.value='';
+    }
+  };
+
+  /* ---------- حفظ التكرار وإضافة الوقت اليدوي ---------- */
+  const originalSaveTaskNow=saveTaskNow;
+
+  saveTaskNow=function(){
+    const textInput=document.getElementById('taskText');
+    const dateInput=document.getElementById('taskDate');
+
+    const text=textInput ? textInput.value.trim() : '';
+    const key=dateInput ? dateInput.value : '';
+
+    if(!text || !key){
+      originalSaveTaskNow();
+      return;
+    }
+
+    const oldTaskId=editingTaskId;
+    const existingIds=new Set(tasksFor(key).map(function(task){
+      return task.id;
+    }));
+
+    const repeatInput=document.getElementById('taskRepeat');
+    const manualInput=document.getElementById('taskManualMinutes');
+
+    const repeat=repeatInput ? repeatInput.value : '';
+    const manualMinutes=Math.max(
+      0,
+      Math.min(1440,Number(manualInput ? manualInput.value : 0) || 0)
+    );
+
+    originalSaveTaskNow();
+
+    let found=null;
+
+    if(oldTaskId){
+      found=findTask(oldTaskId);
+    }else{
+      const newTask=tasksFor(key)
+        .filter(function(task){
+          return !existingIds.has(task.id);
+        })
+        .sort(function(a,b){
+          return Number(b.createdAt||0)-Number(a.createdAt||0);
+        })[0];
+
+      if(newTask){
+        found=findTask(newTask.id);
+      }
+    }
+
+    if(!found)return;
+
+    found.task.repeat=repeat;
+
+    if(manualMinutes>0){
+      const seconds=Math.round(manualMinutes*60);
+      const endedAt=Date.now();
+      const startedAt=endedAt-(seconds*1000);
+
+      found.task.timerSeconds=Number(found.task.timerSeconds||0)+seconds;
+      found.task.timeSpent=Math.round(found.task.timerSeconds/60);
+      found.task.lastTimedAt=endedAt;
+
+      state.sessions=Array.isArray(state.sessions) ? state.sessions : [];
+
+      state.sessions.push({
+        id:uid(),
+        taskId:found.task.id,
+        taskText:found.task.text,
+        key:found.key,
+        seconds:seconds,
+        startedAt:startedAt,
+        endedAt:endedAt,
+        manual:true
+      });
+    }
+
+    saveState();
+    render();
+
+    if(manualMinutes>0){
+      toast('تم حفظ المهمة وإضافة '+manualMinutes+' دقيقة');
+    }
+  };
+
+  document.getElementById('saveTaskButton').onclick=saveTaskNow;
+
+  /* ---------- إنشاء مهمة اليوم من المهام المتكررة ---------- */
+  function dayDifference(fromKey,toKey){
+    const from=parseDate(fromKey);
+    const to=parseDate(toKey);
+
+    from.setHours(12,0,0,0);
+    to.setHours(12,0,0,0);
+
+    return Math.round((to-from)/86400000);
+  }
+
+  function recurrenceDue(type,sourceKey,targetKey){
+    const difference=dayDifference(sourceKey,targetKey);
+
+    if(difference<=0)return false;
+
+    if(type==='daily'){
+      return true;
+    }
+
+    if(type==='weekly'){
+      return difference%7===0;
+    }
+
+    if(type==='workdays'){
+      const day=parseDate(targetKey).getDay();
+      return day>=0 && day<=4;
+    }
+
+    return false;
+  }
+
+  function processRecurringTasks(){
+    const today=dateKey(new Date());
+    const definitions=new Map();
+
+    Object.entries(state.days).forEach(function(entry){
+      const key=entry[0];
+      const tasks=entry[1];
+
+      if(!Array.isArray(tasks))return;
+
+      tasks.forEach(function(task){
+        if(!task.repeat)return;
+
+        const rootId=task.recurringRootId || task.id;
+        const current=definitions.get(rootId);
+
+        if(!current || key<current.key){
+          definitions.set(rootId,{
+            key:key,
+            task:task,
+            rootId:rootId
+          });
+        }
+      });
+    });
+
+    let changed=false;
+
+    definitions.forEach(function(definition){
+      if(!recurrenceDue(
+        definition.task.repeat,
+        definition.key,
+        today
+      ))return;
+
+      const alreadyExists=tasksFor(today).some(function(task){
+        return (task.recurringRootId || task.id)===definition.rootId;
+      });
+
+      if(alreadyExists)return;
+
+      const source=definition.task;
+
+      state.days[today]=state.days[today] || [];
+
+      state.days[today].push({
+        id:uid(),
+        text:source.text,
+        note:source.note || '',
+        done:false,
+        priority:Number(source.priority||0),
+        star:!!source.star,
+        projectId:source.projectId || '',
+        scheduledTime:source.scheduledTime || '',
+        estimatedMinutes:Number(source.estimatedMinutes||0),
+        timerSeconds:0,
+        timeSpent:0,
+        subtasks:Array.isArray(source.subtasks)
+          ? source.subtasks.map(function(subtask){
+              return {
+                id:uid(),
+                text:subtask.text,
+                done:false
+              };
+            })
+          : [],
+        order:state.days[today].length,
+        createdAt:Date.now(),
+        repeat:source.repeat,
+        recurringRootId:definition.rootId,
+        repeatedFrom:definition.key
+      });
+
+      changed=true;
+    });
+
+    if(changed){
+      saveState();
+      toast('تمت إضافة مهام اليوم المتكررة');
+    }
+
+    return changed;
+  }
+
+  /* ---------- شارة التكرار وربط المشروع من بطاقة المهمة ---------- */
+  const originalRenderDay=renderDay;
+
+  renderDay=function(today){
+    originalRenderDay(today);
+
+    document.querySelectorAll('.task[data-task-id]').forEach(function(taskElement){
+      const found=findTask(taskElement.dataset.taskId);
+      if(!found)return;
+
+      const task=found.task;
+      let meta=taskElement.querySelector('.task-meta');
+
+      if(!meta && (task.repeat || state.projects.length)){
+        meta=document.createElement('div');
+        meta.className='task-meta';
+        taskElement.querySelector('.task-main')?.appendChild(meta);
+      }
+
+      if(!meta)return;
+
+      if(task.repeat && !meta.querySelector('.repeat-badge')){
+        const repeatNames={
+          daily:'يومي',
+          weekly:'أسبوعي',
+          workdays:'الأحد–الخميس'
+        };
+
+        const badge=document.createElement('span');
+        badge.className='badge repeat-badge';
+        badge.textContent='↻ '+(repeatNames[task.repeat]||'متكرر');
+        meta.appendChild(badge);
+      }
+
+      if(state.projects.length && !meta.querySelector('.quick-project')){
+        const select=document.createElement('select');
+        select.className='quick-project';
+        select.dataset.quickProject=task.id;
+        select.setAttribute('aria-label','ربط المهمة بمشروع');
+
+        select.innerHTML=
+          '<option value="">بدون مشروع</option>'+
+          state.projects.map(function(projectItem){
+            return '<option value="'+projectItem.id+'" '+
+              (task.projectId===projectItem.id ? 'selected' : '')+
+              '>'+esc(projectItem.name)+'</option>';
+          }).join('');
+
+        meta.appendChild(select);
+      }
+    });
+  };
+
+  document.addEventListener('change',function(event){
+    const select=event.target.closest('[data-quick-project]');
+    if(!select)return;
+
+    const found=findTask(select.dataset.quickProject);
+    if(!found)return;
+
+    found.task.projectId=select.value;
+    saveState();
+    render();
+    toast(select.value ? 'تم ربط المهمة بالمشروع' : 'تم فصل المهمة عن المشروع');
+  });
+
+  /* ---------- تعديل مدة جلسة مسجلة ---------- */
+  const originalRenderSessions=renderSessions;
+
+  renderSessions=function(){
+    const sessions=[...(state.sessions||[])]
+      .sort(function(a,b){
+        return Number(b.endedAt||0)-Number(a.endedAt||0);
+      })
+      .slice(0,80);
+
+    document.getElementById('sessionsList').innerHTML=sessions.length
+      ? sessions.map(function(session){
+          return `
+            <div class="list-item">
+              <div class="list-item-info">
+                <strong>${esc(session.taskText||'مهمة')}</strong>
+                <span>
+                  ${fmtDuration(session.seconds||0)}
+                  •
+                  ${new Intl.DateTimeFormat('ar-EG',{
+                    day:'numeric',
+                    month:'short',
+                    hour:'2-digit',
+                    minute:'2-digit'
+                  }).format(new Date(session.endedAt||Date.now()))}
+                  ${session.manual ? ' • يدوي' : ''}
+                </span>
+              </div>
+
+              <div class="session-actions">
+                <button
+                  class="session-edit"
+                  data-edit-session="${session.id}">
+                  تعديل
+                </button>
+
+                <button
+                  class="session-delete"
+                  data-delete-session="${session.id}">
+                  حذف
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')
+      : '<div class="empty-state"><p>لا توجد جلسات مسجلة بعد</p></div>';
+  };
+
+  document.addEventListener('click',function(event){
+    const button=event.target.closest('[data-edit-session]');
+    if(!button)return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const session=(state.sessions||[]).find(function(item){
+      return item.id===button.dataset.editSession;
+    });
+
+    if(!session)return;
+
+    const oldSeconds=Number(session.seconds||0);
+    const oldMinutes=Math.max(1,Math.round(oldSeconds/60));
+
+    const answer=prompt(
+      'اكتب مدة الجلسة الجديدة بالدقائق:',
+      String(oldMinutes)
+    );
+
+    if(answer===null)return;
+
+    const newMinutes=Number(answer);
+
+    if(
+      !Number.isFinite(newMinutes) ||
+      newMinutes<1 ||
+      newMinutes>1440
+    ){
+      toast('اكتب مدة صحيحة من 1 إلى 1440 دقيقة');
+      return;
+    }
+
+    const newSeconds=Math.round(newMinutes*60);
+    const difference=newSeconds-oldSeconds;
+    const found=findTask(session.taskId);
+
+    if(found){
+      found.task.timerSeconds=Math.max(
+        0,
+        Number(found.task.timerSeconds||0)+difference
+      );
+
+      found.task.timeSpent=Math.round(
+        found.task.timerSeconds/60
+      );
+    }
+
+    session.seconds=newSeconds;
+    session.startedAt=Number(session.endedAt||Date.now())-(newSeconds*1000);
+    session.editedAt=Date.now();
+
+    saveState();
+    renderSessions();
+    render();
+    toast('تم تعديل مدة الجلسة');
+  },true);
+
+  /* ---------- تنبيه المؤقت المتروك من يوم سابق ---------- */
+  function checkOldTimer(){
+    const active=activeTimer();
+    if(!active)return;
+
+    const startDate=dateKey(new Date(active.startedAt));
+    const today=dateKey(new Date());
+
+    if(startDate===today)return;
+
+    const found=findTask(active.taskId);
+
+    if(!found){
+      setActiveTimer(null);
+      return;
+    }
+
+    const elapsed=Math.max(
+      0,
+      Math.floor((Date.now()-active.startedAt)/1000)
+    );
+
+    const keep=confirm(
+      'المؤقت الخاص بمهمة "'+
+      found.task.text+
+      '" يعمل منذ يوم سابق.\n\n'+
+      'المدة الحالية: '+
+      fmtDuration(elapsed)+
+      '\n\nاضغط موافق لحفظ الوقت، أو إلغاء لتجاهله.'
+    );
+
+    if(keep){
+      stopTimer(true);
+      toast('تم حفظ وقت المؤقت القديم');
+    }else{
+      setActiveTimer(null);
+      toast('تم تجاهل المؤقت القديم');
+    }
+  }
+
+  /* ---------- تشغيل ميزات v27 ---------- */
+  processRecurringTasks();
+  checkOldTimer();
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)return;
+
+    state=loadState();
+
+    const added=processRecurringTasks();
+    checkOldTimer();
+
+    if(!added){
+      render();
+    }
+  });
+
+  /* احتفظ بالدالة القديمة للسلامة لو احتاجها المتصفح */
+  window.__v27OriginalRenderSessions=originalRenderSessions;
 })();
 applyAppearance();render();
 })();
