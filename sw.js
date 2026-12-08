@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weekly-tasks-pwa-v25';
+const CACHE_NAME = 'weekly-tasks-pwa-v26';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
