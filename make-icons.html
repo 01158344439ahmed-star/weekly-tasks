@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صانع الأيقونات</title>
+<style>
+body{font-family:Tahoma,sans-serif;padding:16px;background:#f4f6fb;text-align:center}
+canvas{width:140px;height:140px;border-radius:16px;background:#ddd;margin:8px}
+button{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px;border:0;border-radius:12px;background:#3157e8;color:#fff;font-size:16px}
+</style>
+</head>
+<body>
+<h2>صانع الأيقونات</h2>
+<canvas id="c192" width="192" height="192"></canvas>
+<canvas id="c512" width="512" height="512"></canvas>
+<canvas id="cm" width="512" height="512"></canvas>
+<button onclick="save('c192','icon-192.png')">تنزيل icon-192.png</button>
+<button onclick="save('c512','icon-512.png')">تنزيل icon-512.png</button>
+<button onclick="save('cm','icon-maskable-512.png')">تنزيل icon-maskable-512.png</button>
+<script>
+function draw(id,size,maskable){
+  var c=document.getElementById(id),x=c.getContext('2d'),s=size/512;
+  x.clearRect(0,0,size,size);
+  var g=x.createLinearGradient(0,0,size,size);
+  g.addColorStop(0,'#2f4bff');g.addColorStop(1,'#7c5cff');
+  x.fillStyle=g;
+  if(maskable){x.fillRect(0,0,size,size)}
+  else{
+    var r=130*s;
+    x.beginPath();x.moveTo(r,0);
+    x.arcTo(size,0,size,size,r);x.arcTo(size,size,0,size,r);
+    x.arcTo(0,size,0,0,r);x.arcTo(0,0,size,0,r);
+    x.closePath();x.fill();
+  }
+  var k=maskable?0.85:1;
+  function p(px,py){return[(256+(px-256)*k)*s,(256+(py-256)*k)*s]}
+  var a=p(140,270),b=p(222,352),d=p(376,170);
+  x.strokeStyle='#fff';x.lineWidth=46*k*s;x.lineCap='round';x.lineJoin='round';
+  x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(d[0],d[1]);x.stroke();
+}
+draw('c192',192,false);draw('c512',512,false);draw('cm',512,true);
+function save(id,name){
+  document.getElementById(id).toBlob(function(b){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download=name;a.click();
+  },'image/png');
+}
+</script>
+</body>
+</html>
