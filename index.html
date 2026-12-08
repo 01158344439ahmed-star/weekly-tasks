@@ -219,6 +219,114 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
     flex-direction:column
   }
 }
+  /* ===== v28: شاشة البداية + تقرير بصورة ===== */
+.onboard{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  background:rgba(8,10,22,.6);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px)
+}
+
+.onboard.show{
+  display:flex
+}
+
+.onboard-card{
+  width:100%;
+  max-width:420px;
+  padding:22px 18px calc(22px + var(--safe-bottom));
+  border-radius:26px 26px 0 0;
+  background:var(--surface);
+  box-shadow:var(--shadow2);
+  text-align:center
+}
+
+.onboard-step{
+  display:none
+}
+
+.onboard-step.active{
+  display:block;
+  animation:popIn .3s ease
+}
+
+.onboard-icon{
+  width:64px;
+  height:64px;
+  margin:0 auto 14px;
+  display:grid;
+  place-items:center;
+  border-radius:20px;
+  color:#fff;
+  background:linear-gradient(145deg,var(--primary),var(--primary2))
+}
+
+.onboard-icon svg{
+  width:30px;
+  height:30px
+}
+
+.onboard-card h3{
+  font-size:1.05rem;
+  margin-bottom:6px
+}
+
+.onboard-card p{
+  color:var(--muted);
+  font-size:.78rem;
+  margin-bottom:16px;
+  line-height:1.6
+}
+
+.onboard-dots{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-top:14px
+}
+
+.onboard-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--line)
+}
+
+.onboard-dot.active{
+  width:20px;
+  border-radius:99px;
+  background:var(--primary)
+}
+
+.share-canvas-wrap{
+  width:100%;
+  overflow:auto;
+  margin-bottom:12px;
+  border-radius:16px;
+  background:var(--surface2);
+  text-align:center
+}
+
+.share-canvas-wrap canvas{
+  max-width:100%;
+  border-radius:16px
+}
+
+@media(max-width:390px){
+  .onboard-card{
+    padding:18px 14px calc(18px + var(--safe-bottom))
+  }
+
+  .onboard-icon{
+    width:56px;
+    height:56px
+  }
+}
 </style>
 </head>
 <body>
@@ -426,7 +534,54 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 </div>
 
   <div class="alert-bar" id="alertBar"><span id="alertMsg">—</span><button id="alertClose">حسنًا</button></div>
-<div class="toast" id="toast"></div>
+<div class="onboard" id="onboardModal">
+  <div class="onboard-card">
+    <div class="onboard-step active" data-onboard-step="1">
+      <div class="onboard-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg></div>
+      <h3>أهلًا بك في مهام الأسبوع</h3>
+      <p>نظّم أسبوعك، تابع وقتك، وابنِ عادة الإنجاز اليومي بخطوات بسيطة.</p>
+    </div>
+
+    <div class="onboard-step" data-onboard-step="2">
+      <div class="onboard-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v5l3 2"></path></svg></div>
+      <h3>تتبّع وقت كل مهمة</h3>
+      <p>اضغط علامة الساعة بجانب أي مهمة لبدء حساب الوقت، واضغطها مرة أخرى لإيقافه وحفظه تلقائيًا.</p>
+    </div>
+
+    <div class="onboard-step" data-onboard-step="3">
+      <div class="onboard-icon"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg></div>
+      <h3>اختر شكل التطبيق</h3>
+      <p>من المزيد يمكنك اختيار اللون الأساسي والمظهر الفاتح أو الداكن في أي وقت.</p>
+    </div>
+
+    <div class="onboard-dots">
+      <span class="onboard-dot active" data-onboard-dot="1"></span>
+      <span class="onboard-dot" data-onboard-dot="2"></span>
+      <span class="onboard-dot" data-onboard-dot="3"></span>
+    </div>
+
+    <div class="actions" style="margin-top:18px">
+      <button class="secondary" id="onboardSkip">تخطّي</button>
+      <button class="primary" id="onboardNext">التالي</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="shareImageModal">
+  <div class="dialog">
+    <div class="handle"></div>
+    <h2>مشاركة التقرير كصورة</h2>
+    <p class="description">صورة جاهزة لمشاركتها على واتساب أو أي تطبيق آخر.</p>
+    <div class="share-canvas-wrap">
+      <canvas id="shareCanvas" width="600" height="760"></canvas>
+    </div>
+    <div class="actions">
+      <button class="secondary close-modal">إغلاق</button>
+      <button class="primary" id="downloadShareImage">حفظ الصورة</button>
+    </div>
+  </div>
+</div>
+  <div class="toast" id="toast"></div>
 
 <script>
 (function(){
@@ -1278,6 +1433,257 @@ window.addEventListener('beforeunload',function(){
 
   /* احتفظ بالدالة القديمة للسلامة لو احتاجها المتصفح */
   window.__v27OriginalRenderSessions=originalRenderSessions;
+})();
+  /* ===== v28: شاشة البداية + تقرير بصورة + تحسينات شكلية ===== */
+(function v28(){
+
+  /* ---------- شاشة البداية أول مرة فقط ---------- */
+  const ONBOARD_KEY='weekly_tasks_onboarded_v28';
+  let onboardStep=1;
+
+  function showOnboardStep(step){
+    onboardStep=step;
+
+    document.querySelectorAll('[data-onboard-step]').forEach(function(el){
+      el.classList.toggle('active',Number(el.dataset.onboardStep)===step);
+    });
+
+    document.querySelectorAll('[data-onboard-dot]').forEach(function(el){
+      el.classList.toggle('active',Number(el.dataset.onboardDot)===step);
+    });
+
+    const nextButton=document.getElementById('onboardNext');
+    if(nextButton)nextButton.textContent=step===3 ? 'ابدأ الآن' : 'التالي';
+  }
+
+  function closeOnboard(){
+    const modal=document.getElementById('onboardModal');
+    if(modal)modal.classList.remove('show');
+    try{localStorage.setItem(ONBOARD_KEY,'1')}catch(e){}
+  }
+
+  const onboardNext=document.getElementById('onboardNext');
+  const onboardSkip=document.getElementById('onboardSkip');
+
+  if(onboardNext){
+    onboardNext.onclick=function(){
+      if(onboardStep>=3){
+        closeOnboard();
+      }else{
+        showOnboardStep(onboardStep+1);
+      }
+    };
+  }
+
+  if(onboardSkip)onboardSkip.onclick=closeOnboard;
+
+  try{
+    if(!localStorage.getItem(ONBOARD_KEY)){
+      const modal=document.getElementById('onboardModal');
+      if(modal){
+        showOnboardStep(1);
+        setTimeout(function(){modal.classList.add('show')},400);
+      }
+    }
+  }catch(e){}
+
+  /* ---------- تقرير بصورة ---------- */
+  function drawShareImage(){
+    const canvas=document.getElementById('shareCanvas');
+    if(!canvas)return;
+
+    const ctx=canvas.getContext('2d');
+    const dark=document.documentElement.dataset.theme==='dark';
+
+    const bgColor=dark ? '#171d30' : '#ffffff';
+    const inkColor=dark ? '#f3f5fc' : '#171c2e';
+    const mutedColor=dark ? '#a1abc5' : '#747c94';
+    const primaryColor=dark ? '#8194ff' : '#3157e8';
+    const softColor=dark ? '#273160' : '#e8edff';
+
+    ctx.fillStyle=bgColor;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    const gradient=ctx.createLinearGradient(0,0,canvas.width,160);
+    gradient.addColorStop(0,primaryColor);
+    gradient.addColorStop(1,dark ? '#a78bfa' : '#7c5cff');
+
+    ctx.fillStyle=gradient;
+    ctx.fillRect(0,0,canvas.width,150);
+
+    ctx.fillStyle='#ffffff';
+    ctx.font='700 26px Cairo, Tahoma, sans-serif';
+    ctx.textAlign='right';
+    ctx.direction='rtl';
+    ctx.fillText('تقرير مهام الأسبوع',canvas.width-30,60);
+
+    ctx.font='400 14px Cairo, Tahoma, sans-serif';
+    ctx.globalAlpha=.85;
+    ctx.fillText(
+      new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date()),
+      canvas.width-30,90
+    );
+    ctx.globalAlpha=1;
+
+    const items=allTasks();
+    const tasks=items.map(function(i){return i.task});
+    const done=tasks.filter(function(t){return t.done}).length;
+    const totalSeconds=items.reduce(function(sum,i){return sum+taskSeconds(i.task)},0);
+    const todayKey=dateKey(new Date());
+    const todayTasks=tasksFor(todayKey);
+    const todayDone=todayTasks.filter(function(t){return t.done}).length;
+
+    const stats=[
+      {label:'مهام منجزة',value:String(done)},
+      {label:'إجمالي المهام',value:String(tasks.length)},
+      {label:'إنجاز اليوم',value:todayDone+'/'+todayTasks.length},
+      {label:'إجمالي الوقت',value:fmtDuration(totalSeconds)}
+    ];
+
+    let y=200;
+
+    stats.forEach(function(stat){
+      ctx.fillStyle=softColor;
+      roundRect(ctx,30,y,canvas.width-60,64,14);
+      ctx.fill();
+
+      ctx.fillStyle=primaryColor;
+      ctx.font='700 22px Cairo, Tahoma, sans-serif';
+      ctx.textAlign='right';
+      ctx.fillText(stat.value,canvas.width-50,y+40);
+
+      ctx.fillStyle=mutedColor;
+      ctx.font='400 14px Cairo, Tahoma, sans-serif';
+      ctx.fillText(stat.label,canvas.width-150,y+40);
+
+      y+=78;
+    });
+
+    y+=10;
+
+    ctx.fillStyle=inkColor;
+    ctx.font='700 16px Cairo, Tahoma, sans-serif';
+    ctx.textAlign='right';
+    ctx.fillText('وقت آخر 5 أيام',canvas.width-30,y);
+
+    y+=15;
+
+    const rows=Object.keys(state.days)
+      .map(function(k){return {key:k,seconds:dayTime(k)}})
+      .filter(function(r){return r.seconds>0})
+      .sort(function(a,b){return b.key.localeCompare(a.key)})
+      .slice(0,5);
+
+    if(!rows.length){
+      ctx.fillStyle=mutedColor;
+      ctx.font='400 13px Cairo, Tahoma, sans-serif';
+      ctx.fillText('لا يوجد وقت مسجل بعد',canvas.width-30,y+25);
+      y+=40;
+    }else{
+      rows.forEach(function(row){
+        y+=32;
+
+        ctx.fillStyle=mutedColor;
+        ctx.font='400 13px Cairo, Tahoma, sans-serif';
+        ctx.textAlign='right';
+        ctx.fillText(longDate(row.key),canvas.width-30,y);
+
+        ctx.fillStyle=primaryColor;
+        ctx.font='700 13px Cairo, Tahoma, sans-serif';
+        ctx.fillText(fmtDuration(row.seconds),170,y);
+      });
+
+      y+=20;
+    }
+
+    ctx.fillStyle=mutedColor;
+    ctx.font='400 11px Cairo, Tahoma, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('مهام الأسبوع',canvas.width/2,canvas.height-20);
+
+    canvas.height=Math.max(500,y+60);
+    setTimeout(function(){drawShareImageFinal()},0);
+  }
+
+  function roundRect(ctx,x,y,width,height,radius){
+    ctx.beginPath();
+    ctx.moveTo(x+radius,y);
+    ctx.arcTo(x+width,y,x+width,y+height,radius);
+    ctx.arcTo(x+width,y+height,x,y+height,radius);
+    ctx.arcTo(x,y+height,x,y,radius);
+    ctx.arcTo(x,y,x+width,y,radius);
+    ctx.closePath();
+  }
+
+  function drawShareImageFinal(){
+    drawShareImage();
+  }
+
+  const shareReportButton=document.getElementById('shareReportButton');
+
+  if(shareReportButton){
+    shareReportButton.addEventListener('click',function(event){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      closeModals();
+      openModal('shareImageModal');
+
+      setTimeout(drawShareImage,50);
+    },true);
+  }
+
+  const downloadButton=document.getElementById('downloadShareImage');
+
+  if(downloadButton){
+    downloadButton.onclick=function(){
+      const canvas=document.getElementById('shareCanvas');
+      if(!canvas)return;
+
+      canvas.toBlob(function(blob){
+        if(!blob)return;
+
+        const file=new File(
+          [blob],
+          'weekly-tasks-report.png',
+          {type:'image/png'}
+        );
+
+        if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+          navigator.share({
+            files:[file],
+            title:'تقرير مهام الأسبوع'
+          }).catch(function(){});
+        }else{
+          const link=document.createElement('a');
+          link.href=URL.createObjectURL(blob);
+          link.download='weekly-tasks-report.png';
+          link.click();
+
+          setTimeout(function(){URL.revokeObjectURL(link.href)},1000);
+        }
+      },'image/png');
+    };
+  }
+
+  /* ---------- تحسين شكل المهمة المنجزة: انتقال تلقائي لأسفل القائمة ---------- */
+  const originalToggleTask=toggleTask;
+
+  toggleTask=function(id){
+    const element=document.querySelector('[data-task-id="'+id+'"]');
+
+    if(element && !element.classList.contains('done')){
+      element.style.transition='opacity .25s ease';
+      element.style.opacity='.4';
+
+      setTimeout(function(){
+        originalToggleTask(id);
+      },180);
+    }else{
+      originalToggleTask(id);
+    }
+  };
+
 })();
 applyAppearance();render();
 })();
