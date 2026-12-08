@@ -546,7 +546,7 @@ document.addEventListener('click',e=>{
   const cd=e.target.closest('[data-calendar-date]');if(cd){const k=cd.dataset.calendarDate,target=weekStart(parseDate(k)),current=weekStart(new Date());weekOffset=Math.round((target-current)/(7*24*60*60*1000));selectedDate=k;closeModals();setNav('todayNav');render();return}
   const dp=e.target.closest('[data-delete-project]');if(dp){deleteProject(dp.dataset.deleteProject);return}
   const sr=e.target.closest('[data-search-result]');if(sr){showSearchResult(sr.dataset.searchResult);return}
-  const th=`e.target.closest('[data-theme-choice]');if(th){state.settings.accent=th.dataset.themeChoice;saveState();applyAppearance();return}
+  const th=e.target.closest('[data-theme-choice]');if(th){state.settings.accent=th.dataset.themeChoice;saveState();applyAppearance();return}
   const ds=e.target.closest('[data-delete-session]');if(ds){deleteSession(ds.dataset.deleteSession);return}
   const rb=e.target.closest('[data-restore-backup]');if(rb){if(confirm('استعادة هذه النسخة؟ سيتم استبدال البيانات الحالية.'))restoreBackup(rb.dataset.restoreBackup);return}
 },true);
