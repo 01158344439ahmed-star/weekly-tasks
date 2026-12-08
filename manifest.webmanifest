@@ -1,43 +1,28 @@
 {
   "name": "مهام الأسبوع",
   "short_name": "مهامي",
-  "description": "تطبيق عربي لإدارة المهام الأسبوعية وتتبع الإنجاز",
+  "description": "تطبيق عربي لإدارة المهام والوقت والمشاريع",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
-  "background_color": "#f2f4f9",
-  "theme_color": "#2f4bff",
+  "background_color": "#f4f6fb",
+  "theme_color": "#3157e8",
   "orientation": "any",
   "categories": ["productivity", "utilities"],
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
-    }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
     {
       "name": "مهام اليوم",
       "short_name": "اليوم",
-      "url": "./index.html#today",
-      "icons": [
-        {
-          "src": "icon.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
-        }
-      ]
+      "url": "./index.html#today"
     }
   ]
 }
