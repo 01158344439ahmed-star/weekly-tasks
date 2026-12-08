@@ -327,6 +327,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
     height:56px
   }
 }
+  /* ===== v29: السحب على المهمة ===== */
+.task.swiping{transition:none!important}
+.task.swipe-done{background:color-mix(in srgb,var(--success) 24%,var(--surface2))}
+.task.swipe-delete{background:color-mix(in srgb,var(--danger) 24%,var(--surface2))}
 </style>
 </head>
 <body>
@@ -1601,8 +1605,6 @@ window.addEventListener('beforeunload',function(){
     ctx.textAlign='center';
     ctx.fillText('مهام الأسبوع',canvas.width/2,canvas.height-20);
 
-    canvas.height=Math.max(500,y+60);
-    setTimeout(function(){drawShareImageFinal()},0);
   }
 
   function roundRect(ctx,x,y,width,height,radius){
@@ -1684,6 +1686,69 @@ window.addEventListener('beforeunload',function(){
     }
   };
 
+})();
+  /* ===== v29: سحب لليمين = إنجاز، سحب لليسار = حذف مع تراجع ===== */
+(function swipeTasks(){
+  const list=document.getElementById('taskList');
+  if(!list)return;
+  let el=null,startX=0,startY=0,dx=0,locked=false;
+
+  function reset(){
+    if(!el)return;
+    el.style.transform='';
+    el.classList.remove('swiping','swipe-done','swipe-delete');
+    el=null;dx=0;locked=false;
+  }
+
+  list.addEventListener('pointerdown',function(e){
+    const t=e.target.closest('.task');
+    if(!t||e.target.closest('button,select,input,textarea'))return;
+    el=t;startX=e.clientX;startY=e.clientY;dx=0;locked=false;
+  });
+
+  list.addEventListener('pointermove',function(e){
+    if(!el)return;
+    dx=e.clientX-startX;
+    const dy=e.clientY-startY;
+    if(!locked){
+      if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){reset();return}
+      if(Math.abs(dx)>10)locked=true;
+    }
+    if(locked){
+      el.classList.add('swiping');
+      el.style.transform='translateX('+dx+'px)';
+      el.classList.toggle('swipe-done',dx>70);
+      el.classList.toggle('swipe-delete',dx<-70);
+    }
+  });
+
+  function finish(){
+    if(!el)return;
+    const id=el.dataset.taskId,distance=dx;
+    reset();
+    if(distance>95){
+      toggleTask(id);
+    }else if(distance<-95){
+      const f=findTask(id);
+      if(!f)return;
+      const removed=f.task,k=f.key,i=f.index;
+      const a=activeTimer();
+      if(a&&a.taskId===id)stopTimer(true);
+      state.days[k].splice(i,1);
+      if(!state.days[k].length)delete state.days[k];
+      saveState();
+      render();
+      toast('تم حذف المهمة',function(){
+        state.days[k]=state.days[k]||[];
+        state.days[k].splice(i,0,removed);
+        saveState();
+        render();
+      });
+    }
+  }
+
+  list.addEventListener('pointerup',finish);
+  list.addEventListener('pointercancel',reset);
 })();
 applyAppearance();render();
 })();
