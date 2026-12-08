@@ -31,10 +31,7 @@
 :root[data-theme="dark"][data-accent="graphite"]{--primary:#b4bdd0;--primary2:#d1d7e5;--soft:#30394b}
 *{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;max-width:100%;min-height:100%;overflow-x:hidden}
-body{
-  background:radial-gradient(circle at 96% -4%,color-mix(in srgb,var(--primary) 10%,transparent),transparent 30%),var(--bg);
-  color:var(--ink);font-family:"Cairo",Tahoma,sans-serif;line-height:1.55;transition:background .22s,color .22s
-}
+body{background:radial-gradient(circle at 96% -4%,color-mix(in srgb,var(--primary) 10%,transparent),transparent 30%),var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,sans-serif;line-height:1.55;transition:background .22s,color .22s}
 button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
 button{border:0;background:none;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 38%,transparent);outline-offset:2px}
@@ -53,10 +50,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .quick{display:grid;grid-template-columns:minmax(0,1fr) 68px;gap:7px;padding:7px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--line) 78%,transparent);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
 .quick input{width:100%;height:44px;padding:0 12px;border:2px solid transparent;border-radius:13px;outline:none;background:var(--surface2);font-size:.8rem}
 .quick input:focus{border-color:var(--primary)}
-.primary,.secondary,.danger{min-height:42px;padding:0 11px;border-radius:12px;font-size:.72rem;font-weight:800;transition:transform .15s,opacity .15s}
+.primary,.secondary,.danger-btn{min-height:42px;padding:0 11px;border-radius:12px;font-size:.72rem;font-weight:800;transition:transform .15s,opacity .15s}
 .primary{color:#fff;background:var(--primary);box-shadow:0 10px 20px -15px var(--primary)}
-.secondary{background:var(--surface2)}.danger{color:var(--danger);background:color-mix(in srgb,var(--danger) 13%,transparent)}
-.primary:active,.secondary:active,.danger:active{transform:scale(.96)}
+.secondary{background:var(--surface2)}.danger-btn{color:var(--danger);background:color-mix(in srgb,var(--danger) 13%,transparent)}
+.primary:active,.secondary:active,.danger-btn:active{transform:scale(.96)}
 .summary{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:10px;align-items:center;padding:13px;margin-bottom:10px;overflow:hidden;border-radius:21px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 18px 36px -25px var(--primary)}
 .summary:after{content:"";position:absolute;width:135px;height:135px;left:-55px;top:-80px;border-radius:50%;border:22px solid rgba(255,255,255,.09)}
 .summary h2{position:relative;z-index:1;font-size:.95rem;font-weight:800}.summary p{position:relative;z-index:1;margin-top:2px;font-size:.62rem;opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -88,70 +85,168 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .goal-line{width:100%;display:flex;align-items:center;gap:7px;padding:8px 10px;overflow:hidden;border-radius:12px;color:var(--primary);background:var(--soft);text-align:right;font-size:.67rem;font-weight:700}
 .goal-line span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .task-list{width:100%;list-style:none;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:0}
-.task{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 38px 34px;align-items:center;gap:4px;padding:6px 5px;position:relative;overflow:hidden;border:1px solid transparent;border-inline-start:4px solid var(--cat,var(--line));border-radius:16px;background:var(--surface2);touch-action:pan-y;transition:opacity .15s,transform .18s,background .18s,border-color .18s}
-.task.star{background:color-mix(in srgb,var(--primary) 6%,var(--surface2))}.task.done{opacity:.64}
+.task{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 38px 34px;align-items:center;gap:4px;padding:6px 5px;position:relative;overflow:hidden;border:1px solid transparent;border-inline-start:4px solid var(--cat,var(--line));border-radius:16px;background:var(--surface2);touch-action:pan-y;transition:opacity .22s,transform .22s,background .18s,border-color .18s}
+.task.done{opacity:.55;background:color-mix(in srgb,var(--success) 5%,var(--surface2))}
+.task.done .task-text{text-decoration:line-through;color:var(--muted)}
+.task.star{background:color-mix(in srgb,var(--primary) 6%,var(--surface2))}
 .task.timer-running{border-color:color-mix(in srgb,var(--primary) 36%,transparent);background:color-mix(in srgb,var(--primary) 8%,var(--surface2))}
-.task-check{width:40px;height:40px;display:grid;place-items:center}.task-check i{width:25px;height:25px;display:grid;place-items:center;border:2px solid var(--line);border-radius:9px;background:var(--surface);transition:background .18s,border-color .18s,transform .15s}
-.task-check:active i{transform:scale(.86)}.task-check svg{width:14px;height:14px;stroke:#fff;stroke-width:3;opacity:0}
-.task.done .task-check i{border-color:var(--success);background:var(--success)}.task.done .task-check svg{opacity:1}
-.task-main{overflow:hidden}.task-text{overflow-wrap:anywhere;font-size:.84rem;line-height:1.45;font-weight:650}.task.done .task-text{color:var(--muted);text-decoration:line-through}
+.task-check{width:40px;height:40px;display:grid;place-items:center}
+.task-check i{width:25px;height:25px;display:grid;place-items:center;border:2px solid var(--line);border-radius:9px;background:var(--surface);transition:background .18s,border-color .18s,transform .15s}
+.task-check:active i{transform:scale(.86)}
+.task-check svg{width:14px;height:14px;stroke:#fff;stroke-width:3;opacity:0;transition:opacity .18s}
+.task.done .task-check i{border-color:var(--success);background:var(--success)}
+.task.done .task-check svg{opacity:1}
+.task-main{overflow:hidden}
+.task-text{overflow-wrap:anywhere;font-size:.84rem;line-height:1.45;font-weight:650}
 .task-note{margin-top:1px;color:var(--muted);font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .task-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;overflow:hidden}
 .badge{max-width:100%;padding:1px 6px;overflow:hidden;border-radius:99px;color:var(--primary);background:var(--soft);font-size:.52rem;font-weight:700;white-space:nowrap;text-overflow:ellipsis}
-.badge.warning{color:var(--warning);background:color-mix(in srgb,var(--warning) 13%,transparent)}.badge.danger-badge{color:var(--danger);background:color-mix(in srgb,var(--danger) 13%,transparent)}.badge.success{color:var(--success);background:color-mix(in srgb,var(--success) 13%,transparent)}
+.badge.warning{color:var(--warning);background:color-mix(in srgb,var(--warning) 13%,transparent)}
+.badge.danger-badge{color:var(--danger);background:color-mix(in srgb,var(--danger) 13%,transparent)}
+.badge.success{color:var(--success);background:color-mix(in srgb,var(--success) 13%,transparent)}
 .task-time-line{width:max-content;max-width:100%;display:flex;align-items:center;gap:4px;margin-top:5px;padding:3px 8px;overflow:hidden;border-radius:99px;color:var(--primary);background:var(--soft);font-size:.57rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .task-time-line svg{width:12px;height:12px;flex:none}
-.task-time-button{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:var(--muted);background:var(--surface);box-shadow:0 5px 14px -12px rgba(0,0,0,.6);transition:transform .15s,background .18s,color .18s}
-.task-time-button:active{transform:scale(.88)}.task-time-button.running{color:#fff;background:var(--primary);animation:timerPulse 1.8s ease-in-out infinite}.task-time-button svg{width:18px;height:18px}
-@keyframes timerPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--primary) 35%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+/* مؤشر دائري حول زر الساعة */
+.task-time-button{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--muted);background:var(--surface);box-shadow:0 5px 14px -12px rgba(0,0,0,.6);transition:transform .15s,background .18s,color .18s;position:relative}
+.task-time-button:active{transform:scale(.88)}
+.task-time-button svg{width:17px;height:17px;position:relative;z-index:1}
+.task-time-button .ring-svg{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg);pointer-events:none;z-index:0}
+.task-time-button .ring-svg circle{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.task-time-button.running{color:#fff;background:var(--primary)}
 .task-menu{width:34px;height:34px;border-radius:10px;color:var(--muted);font-weight:800}
-.empty-state{padding:24px 10px;text-align:center;color:var(--muted)}.empty-illustration{width:68px;height:68px;margin:0 auto 10px;display:grid;place-items:center;border-radius:22px;background:var(--surface2);color:var(--primary)}
-.empty-illustration svg{width:34px;height:34px}.empty-state strong{display:block;color:var(--ink);font-size:.84rem;margin-bottom:3px}.empty-state p{font-size:.66rem;margin-bottom:11px}
+.empty-state{padding:24px 10px;text-align:center;color:var(--muted)}
+.empty-illustration{width:68px;height:68px;margin:0 auto 10px;display:grid;place-items:center;border-radius:22px;background:var(--surface2);color:var(--primary)}
+.empty-illustration svg{width:34px;height:34px}
+.empty-state strong{display:block;color:var(--ink);font-size:.84rem;margin-bottom:3px}
+.empty-state p{font-size:.66rem;margin-bottom:11px}
 .day-add{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px;margin-top:11px;overflow:hidden}
 .day-add input{width:100%;height:44px;padding:0 11px;border:2px solid transparent;border-radius:12px;outline:none;background:var(--surface2);font-size:.8rem}
-.day-add input:focus{border-color:var(--primary)}.day-add button{width:44px;height:44px;border-radius:12px;color:#fff;background:var(--primary);font-size:1.18rem}
+.day-add input:focus{border-color:var(--primary)}
+.day-add button{width:44px;height:44px;border-radius:12px;color:#fff;background:var(--primary);font-size:1.18rem}
 .bottom-nav{position:fixed;right:0;bottom:0;left:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 5px calc(6px + var(--safe-bottom));overflow:hidden;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .bottom-nav button{width:100%;height:55px;padding:3px 1px;overflow:hidden;border-radius:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.5rem;font-weight:700;line-height:1.1;white-space:nowrap;transition:color .18s,background .18s,transform .15s}
-.bottom-nav button:active{transform:scale(.94)}.bottom-nav button.active{color:var(--primary);background:var(--soft)}.bottom-nav svg{width:19px;height:19px;flex:none}.bottom-nav .main-action{color:#fff;background:var(--primary);box-shadow:0 10px 24px -15px var(--primary)}
+.bottom-nav button:active{transform:scale(.94)}
+.bottom-nav button.active{color:var(--primary);background:var(--soft)}
+.bottom-nav svg{width:19px;height:19px;flex:none}
+.bottom-nav .main-action{color:#fff;background:var(--primary);box-shadow:0 10px 24px -15px var(--primary)}
 .active-timer{position:fixed;right:10px;bottom:calc(76px + var(--safe-bottom));left:10px;z-index:90;display:none;grid-template-columns:36px minmax(0,1fr) 35px;align-items:center;gap:8px;padding:8px 9px;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:17px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:var(--shadow2)}
-.active-timer.show{display:grid}.active-timer-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.14)}.active-timer-icon svg{width:18px;height:18px}
-.active-timer-info{overflow:hidden}.active-timer-info strong{display:block;overflow:hidden;font-size:.69rem;white-space:nowrap;text-overflow:ellipsis}.active-timer-info span{display:block;margin-top:1px;font-size:.65rem;font-weight:800;font-variant-numeric:tabular-nums;opacity:.88}
-.stop-round{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;color:var(--primary);background:#fff}.stop-round svg{width:16px;height:16px;stroke-width:2.5}
+.active-timer.show{display:grid}
+.active-timer-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.14)}
+.active-timer-icon svg{width:18px;height:18px}
+.active-timer-info{overflow:hidden}
+.active-timer-info strong{display:block;overflow:hidden;font-size:.69rem;white-space:nowrap;text-overflow:ellipsis}
+.active-timer-info span{display:block;margin-top:1px;font-size:.65rem;font-weight:800;font-variant-numeric:tabular-nums;opacity:.88}
+.stop-round{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;color:var(--primary);background:#fff}
+.stop-round svg{width:16px;height:16px;stroke-width:2.5}
 .celebration{position:fixed;inset:0;z-index:170;display:none;place-items:center;background:rgba(8,10,22,.25);backdrop-filter:blur(2px);pointer-events:none}
-.celebration.show{display:grid;animation:fadeOut 1.8s ease forwards}.celebration-card{padding:18px 20px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow2);text-align:center;animation:popIn .5s ease}
-.celebration-card strong{display:block;font-size:1rem}.celebration-card span{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}
-@keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}@keyframes fadeOut{0%,75%{opacity:1}100%{opacity:0}}
+.celebration.show{display:grid;animation:fadeOut 1.8s ease forwards}
+.celebration-card{padding:18px 20px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow2);text-align:center;animation:popIn .5s ease}
+.celebration-card strong{display:block;font-size:1rem}
+.celebration-card span{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}
+@keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeOut{0%,75%{opacity:1}100%{opacity:0}}
 .modal{position:fixed;inset:0;z-index:110;display:none;align-items:flex-end;justify-content:center;overflow:hidden;background:rgba(8,10,22,.56);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.modal.open{display:flex}.dialog{width:100%;max-width:620px;max-height:92vh;padding:10px 14px calc(18px + var(--safe-bottom));overflow-x:hidden;overflow-y:auto;border-radius:25px 25px 0 0;background:var(--surface);box-shadow:var(--shadow2)}
-.handle{width:42px;height:5px;margin:0 auto 12px;border-radius:99px;background:var(--line)}.dialog h2{font-size:1.03rem}.description{margin:2px 0 13px;color:var(--muted);font-size:.7rem}
-.field{margin-bottom:11px}.field label{display:block;margin-bottom:4px;color:var(--muted);font-size:.69rem;font-weight:700}
+.modal.open{display:flex}
+.dialog{width:100%;max-width:620px;max-height:92vh;padding:10px 14px calc(18px + var(--safe-bottom));overflow-x:hidden;overflow-y:auto;border-radius:25px 25px 0 0;background:var(--surface);box-shadow:var(--shadow2)}
+.handle{width:42px;height:5px;margin:0 auto 12px;border-radius:99px;background:var(--line)}
+.dialog h2{font-size:1.03rem}
+.description{margin:2px 0 13px;color:var(--muted);font-size:.7rem}
+.field{margin-bottom:11px}
+.field label{display:block;margin-bottom:4px;color:var(--muted);font-size:.69rem;font-weight:700}
 .field input,.field select,.field textarea{width:100%;height:46px;padding:0 11px;border:2px solid var(--line);border-radius:12px;outline:none;background:var(--surface2);font-size:.8rem}
-.field textarea{height:76px;padding:9px 11px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
-.two-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chips{display:flex;flex-wrap:wrap;gap:6px;overflow:hidden}
+.field textarea{height:76px;padding:9px 11px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
+.two-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;overflow:hidden}
 .chip{min-height:38px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface2);font-size:.67rem;font-weight:700}
 .chip.active{color:#fff;border-color:var(--primary);background:var(--primary)}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}.actions.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 8px}.section-title strong{font-size:.8rem}.section-title span{color:var(--muted);font-size:.6rem}
-.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.stat{padding:12px 8px;border-radius:15px;background:var(--surface2);text-align:center}
-.stat strong{display:block;color:var(--primary);font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat span{display:block;margin-top:2px;color:var(--muted);font-size:.6rem}
-.week-bars{height:140px;display:flex;align-items:flex-end;gap:5px;padding-top:8px;margin-bottom:12px}.week-bar{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.week-bar-track{width:100%;max-width:32px;height:105px;display:flex;align-items:flex-end;overflow:hidden;border-radius:8px;background:var(--surface2)}.week-bar-track i{display:block;width:100%;min-height:2px;border-radius:8px;background:linear-gradient(180deg,var(--primary),var(--primary2))}.week-bar small{color:var(--muted);font-size:.5rem}
-.heatmap{display:grid;grid-template-columns:38px repeat(12,minmax(0,1fr));gap:3px;overflow:hidden;margin-bottom:12px}.heat-label{height:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:.5rem}.heat-cell{height:22px;border-radius:5px;background:var(--surface2)}.heat-cell.l1{background:color-mix(in srgb,var(--primary) 25%,var(--surface2))}.heat-cell.l2{background:color-mix(in srgb,var(--primary) 55%,var(--surface2))}.heat-cell.l3{background:var(--primary)}
-.time-report-list{display:flex;flex-direction:column;gap:7px}.time-report-row{padding:10px;border-radius:14px;background:var(--surface2)}.time-report-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:.69rem;font-weight:700}.time-report-top span:last-child{color:var(--primary);font-variant-numeric:tabular-nums}.time-report-bar{height:7px;overflow:hidden;border-radius:99px;background:var(--line)}.time-report-bar i{display:block;height:100%;border-radius:99px;background:var(--primary)}
-.insight{padding:10px;border-radius:14px;background:color-mix(in srgb,var(--primary) 8%,var(--surface2));font-size:.7rem;color:var(--muted);margin-bottom:8px}.insight strong{color:var(--primary)}
-.project-card{padding:11px;margin-bottom:8px;overflow:hidden;border-radius:15px;background:var(--surface2)}.project-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.project-name{display:flex;align-items:center;gap:7px;overflow:hidden;font-size:.78rem;font-weight:800}.project-dot{width:11px;height:11px;flex:none;border-radius:50%}.project-meter{height:7px;overflow:hidden;border-radius:99px;background:var(--line)}.project-meter i{display:block;height:100%;border-radius:99px}.project-sub{margin-top:6px;color:var(--muted);font-size:.62rem}
-.month-head{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:7px;margin-bottom:9px}.month-head button{width:40px;height:40px;border-radius:11px;background:var(--surface2)}.month-head strong{text-align:center;font-size:.77rem}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-label{padding:4px 1px;color:var(--muted);text-align:center;font-size:.52rem;font-weight:700}.calendar-day{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:var(--surface2);font-size:.66rem;font-weight:700;cursor:pointer}.calendar-day.other{opacity:.35}.calendar-day.today{outline:2px solid var(--primary)}.calendar-day.selected{color:#fff;background:var(--primary)}.calendar-day.has-tasks:after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--warning)}.calendar-day.all-done:after{background:var(--success)}.calendar-day.selected:after{background:#fff}
-.search-results,.stack{display:flex;flex-direction:column;gap:7px;max-height:55vh;overflow:auto}.search-result,.list-item{width:100%;padding:10px;border-radius:13px;background:var(--surface2);text-align:right}.search-result strong{display:block;overflow-wrap:anywhere;font-size:.77rem}.search-result span{color:var(--muted);font-size:.61rem}.list-item{display:flex;align-items:center;justify-content:space-between;gap:8px}.list-item-info strong{display:block;font-size:.74rem}.list-item-info span{display:block;color:var(--muted);font-size:.6rem;margin-top:1px}.list-item button{flex:none}
-.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.setting-row:last-of-type{border-bottom:0}.setting-row div strong{display:block;font-size:.75rem}.setting-row div span{display:block;margin-top:1px;color:var(--muted);font-size:.58rem}
-.palette{display:flex;gap:8px;flex-wrap:wrap}.color-choice{width:29px;height:29px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line);transition:box-shadow .15s}.color-choice.active{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--c)}
-.subtask{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;gap:5px;padding:5px 0}.subtask input[type="checkbox"]{width:18px;height:18px}.subtask span{overflow-wrap:anywhere;font-size:.72rem}.subtask button{width:30px;height:30px;color:var(--danger)}
-.subtask-add{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;margin-top:5px}.subtask-add input{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 9px;background:var(--surface2);outline:none}.subtask-add input:focus{border-color:var(--primary)}.subtask-add button{width:40px;height:40px;border-radius:10px;color:#fff;background:var(--primary)}
-.update-bar{position:fixed;top:0;right:0;left:0;z-index:200;display:none;align-items:center;justify-content:space-between;gap:10px;padding:calc(9px + var(--safe-top)) 14px 9px;color:#fff;background:var(--success);font-size:.72rem;font-weight:800;box-shadow:var(--shadow2)}.update-bar.show{display:flex}.update-bar button{flex:none;min-height:32px;padding:0 12px;border-radius:9px;color:var(--success);background:#fff;font-size:.68rem;font-weight:800}
-.toast{position:fixed;left:50%;bottom:calc(79px + var(--safe-bottom));z-index:160;width:max-content;max-width:calc(100% - 24px);padding:9px 12px;display:flex;align-items:center;gap:9px;overflow:hidden;border-radius:99px;color:var(--bg);background:var(--ink);font-size:.7rem;font-weight:700;white-space:nowrap;text-overflow:ellipsis;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast button{padding:4px 9px;border-radius:99px;color:var(--primary);background:var(--bg);font-size:.65rem;font-weight:800}
-.install{position:fixed;right:12px;bottom:calc(80px + var(--safe-bottom));left:12px;z-index:55;display:none;min-height:46px;border-radius:14px;color:#fff;background:var(--primary);font-size:.76rem;font-weight:800;box-shadow:var(--shadow2)}.install.show{display:block}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}
+.actions.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 8px}
+.section-title strong{font-size:.8rem}
+.section-title span{color:var(--muted);font-size:.6rem}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{padding:12px 8px;border-radius:15px;background:var(--surface2);text-align:center}
+.stat strong{display:block;color:var(--primary);font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{display:block;margin-top:2px;color:var(--muted);font-size:.6rem}
+.week-bars{height:140px;display:flex;align-items:flex-end;gap:5px;padding-top:8px;margin-bottom:12px}
+.week-bar{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.week-bar-track{width:100%;max-width:32px;height:105px;display:flex;align-items:flex-end;overflow:hidden;border-radius:8px;background:var(--surface2)}
+.week-bar-track i{display:block;width:100%;min-height:2px;border-radius:8px;background:linear-gradient(180deg,var(--primary),var(--primary2))}
+.week-bar small{color:var(--muted);font-size:.5rem}
+.heatmap{display:grid;grid-template-columns:38px repeat(12,minmax(0,1fr));gap:3px;overflow:hidden;margin-bottom:12px}
+.heat-label{height:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:.5rem}
+.heat-cell{height:22px;border-radius:5px;background:var(--surface2)}
+.heat-cell.l1{background:color-mix(in srgb,var(--primary) 25%,var(--surface2))}
+.heat-cell.l2{background:color-mix(in srgb,var(--primary) 55%,var(--surface2))}
+.heat-cell.l3{background:var(--primary)}
+.time-report-list{display:flex;flex-direction:column;gap:7px}
+.time-report-row{padding:10px;border-radius:14px;background:var(--surface2)}
+.time-report-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:.69rem;font-weight:700}
+.time-report-top span:last-child{color:var(--primary);font-variant-numeric:tabular-nums}
+.time-report-bar{height:7px;overflow:hidden;border-radius:99px;background:var(--line)}
+.time-report-bar i{display:block;height:100%;border-radius:99px;background:var(--primary)}
+.insight{padding:10px;border-radius:14px;background:color-mix(in srgb,var(--primary) 8%,var(--surface2));font-size:.7rem;color:var(--muted);margin-bottom:8px}
+.insight strong{color:var(--primary)}
+.project-card{padding:11px;margin-bottom:8px;overflow:hidden;border-radius:15px;background:var(--surface2)}
+.project-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.project-name{display:flex;align-items:center;gap:7px;overflow:hidden;font-size:.78rem;font-weight:800}
+.project-dot{width:11px;height:11px;flex:none;border-radius:50%}
+.project-meter{height:7px;overflow:hidden;border-radius:99px;background:var(--line)}
+.project-meter i{display:block;height:100%;border-radius:99px}
+.project-sub{margin-top:6px;color:var(--muted);font-size:.62rem}
+.month-head{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:7px;margin-bottom:9px}
+.month-head button{width:40px;height:40px;border-radius:11px;background:var(--surface2)}
+.month-head strong{text-align:center;font-size:.77rem}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calendar-label{padding:4px 1px;color:var(--muted);text-align:center;font-size:.52rem;font-weight:700}
+.calendar-day{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:var(--surface2);font-size:.66rem;font-weight:700;cursor:pointer}
+.calendar-day.other{opacity:.35}
+.calendar-day.today{outline:2px solid var(--primary)}
+.calendar-day.selected{color:#fff;background:var(--primary)}
+.calendar-day.has-tasks:after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--warning)}
+.calendar-day.all-done:after{background:var(--success)}
+.calendar-day.selected:after{background:#fff}
+.search-results,.stack{display:flex;flex-direction:column;gap:7px;max-height:55vh;overflow:auto}
+.search-result,.list-item{width:100%;padding:10px;border-radius:13px;background:var(--surface2);text-align:right}
+.search-result strong{display:block;overflow-wrap:anywhere;font-size:.77rem}
+.search-result span{color:var(--muted);font-size:.61rem}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.list-item-info strong{display:block;font-size:.74rem}
+.list-item-info span{display:block;color:var(--muted);font-size:.6rem;margin-top:1px}
+.list-item button{flex:none}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-of-type{border-bottom:0}
+.setting-row div strong{display:block;font-size:.75rem}
+.setting-row div span{display:block;margin-top:1px;color:var(--muted);font-size:.58rem}
+.palette{display:flex;gap:8px;flex-wrap:wrap}
+.color-choice{width:29px;height:29px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line);transition:box-shadow .15s}
+.color-choice.active{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--c)}
+.subtask{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;gap:5px;padding:5px 0}
+.subtask input[type="checkbox"]{width:18px;height:18px}
+.subtask span{overflow-wrap:anywhere;font-size:.72rem}
+.subtask button{width:30px;height:30px;color:var(--danger)}
+.subtask-add{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;margin-top:5px}
+.subtask-add input{height:40px;border:2px solid var(--line);border-radius:10px;padding:0 9px;background:var(--surface2);outline:none}
+.subtask-add input:focus{border-color:var(--primary)}
+.subtask-add button{width:40px;height:40px;border-radius:10px;color:#fff;background:var(--primary)}
+.version-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--primary);font-size:.6rem;font-weight:800}
+.alert-bar{position:fixed;top:0;right:0;left:0;z-index:210;display:none;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + var(--safe-top)) 14px 10px;color:#fff;font-size:.72rem;font-weight:800;box-shadow:var(--shadow2)}
+.alert-bar.show{display:flex}
+.alert-bar.update{background:var(--success)}
+.alert-bar.warning{background:var(--warning)}
+.alert-bar.error{background:var(--danger)}
+.alert-bar button{flex:none;min-height:32px;padding:0 12px;border-radius:9px;font-size:.68rem;font-weight:800}
+.alert-bar.update button{color:var(--success);background:#fff}
+.alert-bar.warning button,.alert-bar.error button{color:#fff;background:rgba(255,255,255,.25)}
+.toast{position:fixed;left:50%;bottom:calc(79px + var(--safe-bottom));z-index:160;width:max-content;max-width:calc(100% - 24px);padding:9px 12px;display:flex;align-items:center;gap:9px;overflow:hidden;border-radius:99px;color:var(--bg);background:var(--ink);font-size:.7rem;font-weight:700;white-space:nowrap;text-overflow:ellipsis;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{padding:4px 9px;border-radius:99px;color:var(--primary);background:var(--bg);font-size:.65rem;font-weight:800}
+.install{position:fixed;right:12px;bottom:calc(80px + var(--safe-bottom));left:12px;z-index:55;display:none;min-height:46px;border-radius:14px;color:#fff;background:var(--primary);font-size:.76rem;font-weight:800;box-shadow:var(--shadow2)}
+.install.show{display:block}
 @media(min-width:600px){.app{padding-inline:16px}.modal{align-items:center;padding:16px}.dialog{width:min(580px,calc(100% - 32px));padding:20px;border-radius:22px}.handle{display:none}}
-@media(max-width:390px){.app{padding-inline:7px}.brand-mark{width:38px;height:38px}.title h1{font-size:.98rem}.icon-btn{width:38px;height:38px;min-width:38px}.quick{grid-template-columns:minmax(0,1fr) 62px}.summary{padding:12px;grid-template-columns:minmax(0,1fr) 54px}.ring{width:54px;height:54px}.task{grid-template-columns:38px minmax(0,1fr) 36px 32px}.task-time-button{width:36px;height:36px}.task-menu{width:32px;height:32px}.two-fields,.actions.three{grid-template-columns:1fr}}
-@media(max-width:340px){.bottom-nav button{font-size:.45rem}.bottom-nav svg{width:17px;height:17px}.task{grid-template-columns:36px minmax(0,1fr) 34px 30px}.task-time-button{width:34px;height:34px}.task-menu{width:30px;height:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:390px){.app{padding-inline:7px}.icon-btn{width:38px;height:38px;min-width:38px}.two-fields,.actions.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -166,12 +261,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
       <button class="icon-btn" id="themeButton" aria-label="المظهر"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg></button>
     </div>
   </header>
-
   <form class="quick" id="quickForm">
     <input id="quickInput" placeholder="أضف مهمة لليوم…" autocomplete="off">
     <button class="primary" type="submit">إضافة</button>
   </form>
-
   <section class="summary">
     <div>
       <h2 id="summaryTitle">ابدأ يومك بخطوة واضحة</h2>
@@ -187,16 +280,14 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
       <strong id="weekPercent">0%</strong>
     </div>
   </section>
-
   <section>
     <div class="week-nav">
-      <button id="nextWeek" aria-label="الأسبوع التالي">›</button>
+      <button id="nextWeek">›</button>
       <div class="week-label" id="weekLabel">—</div>
-      <button id="previousWeek" aria-label="الأسبوع السابق">‹</button>
+      <button id="previousWeek">‹</button>
     </div>
     <nav class="day-strip" id="dayStrip"></nav>
   </section>
-
   <article class="day-card" id="dayCard">
     <div class="day-head">
       <div class="day-title"><strong id="dayTitleMain">—</strong><span id="dayTitleSub">—</span></div>
@@ -206,11 +297,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
     <ul class="task-list" id="taskList"></ul>
     <form class="day-add" id="dayAddForm">
       <input id="dayAddInput" placeholder="مهمة جديدة لهذا اليوم…" autocomplete="off">
-      <button type="submit" aria-label="إضافة">+</button>
+      <button type="submit">+</button>
     </form>
   </article>
 </main>
-
 <nav class="bottom-nav">
   <button class="active" id="todayNav"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3Z"></path><path d="M9 20v-6h6v6"></path></svg>اليوم</button>
   <button id="calendarNav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg>التقويم</button>
@@ -218,33 +308,36 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
   <button id="projectsNav"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3Z"></path></svg>المشاريع</button>
   <button id="moreNav"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>المزيد</button>
 </nav>
-
 <div class="active-timer" id="activeTimerBar">
   <div class="active-timer-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v5l3 2"></path></svg></div>
   <div class="active-timer-info"><strong id="activeTimerName">—</strong><span id="activeTimerValue">0ث</span></div>
-  <button class="stop-round" id="activeTimerStop" aria-label="إيقاف المؤقت"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></button>
+  <button class="stop-round" id="activeTimerStop"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></button>
 </div>
-
 <div class="celebration" id="celebration"><div class="celebration-card"><strong>أحسنت 🎉</strong><span>أنهيت كل مهام اليوم</span></div></div>
 <button class="install" id="installButton">تثبيت التطبيق</button>
+<div class="alert-bar" id="alertBar">
+  <span id="alertMsg">—</span>
+  <button id="alertAction">—</button>
+</div>
+<div class="toast" id="toast"></div>
 
+<!-- نوافذ -->
 <div class="modal" id="taskModal">
   <div class="dialog">
     <div class="handle"></div>
     <h2 id="taskModalTitle">مهمة جديدة</h2>
     <p class="description">أضف تفاصيل المهمة أو اترك الحقول الاختيارية فارغة.</p>
-    <div class="field"><label for="taskText">اسم المهمة</label><input id="taskText" autocomplete="off"></div>
-    <div class="field"><label for="taskNote">ملاحظة</label><textarea id="taskNote" placeholder="تفاصيل اختيارية…"></textarea></div>
+    <div class="field"><label>اسم المهمة</label><input id="taskText" autocomplete="off"></div>
+    <div class="field"><label>ملاحظة</label><textarea id="taskNote" placeholder="تفاصيل اختيارية…"></textarea></div>
     <div class="two-fields">
-      <div class="field"><label for="taskDate">التاريخ</label><input id="taskDate" type="date"></div>
-      <div class="field"><label for="taskTime">وقت التنفيذ</label><input id="taskTime" type="time"></div>
+      <div class="field"><label>التاريخ</label><input id="taskDate" type="date"></div>
+      <div class="field"><label>وقت التنفيذ</label><input id="taskTime" type="time"></div>
     </div>
     <div class="two-fields">
-      <div class="field"><label for="taskProject">المشروع</label><select id="taskProject"></select></div>
-      <div class="field"><label for="taskEstimate">المدة المتوقعة بالدقائق</label><input id="taskEstimate" type="number" min="0" step="5" inputmode="numeric"></div>
+      <div class="field"><label>المشروع</label><select id="taskProject"></select></div>
+      <div class="field"><label>المدة المتوقعة (دقيقة)</label><input id="taskEstimate" type="number" min="0" step="5" inputmode="numeric"></div>
     </div>
-    <div class="field">
-      <label>الأولوية</label>
+    <div class="field"><label>الأولوية</label>
       <div class="chips">
         <button type="button" class="chip active" data-priority="0">عادية</button>
         <button type="button" class="chip" data-priority="1">مهمة</button>
@@ -252,15 +345,14 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
       </div>
     </div>
     <div class="field"><button type="button" class="chip" id="starTaskButton">☆ تعيين كمهمة أساسية</button></div>
-    <div class="field">
-      <label>الخطوات الفرعية</label>
+    <div class="field"><label>الخطوات الفرعية</label>
       <div id="subtasksContainer"></div>
       <div class="subtask-add"><input id="subtaskInput" placeholder="أضف خطوة فرعية…"><button type="button" id="addSubtaskButton">+</button></div>
     </div>
     <div class="actions three">
       <button class="secondary" type="button" id="cancelTaskButton">إلغاء</button>
       <button class="primary" type="button" id="saveTaskButton">حفظ</button>
-      <button class="danger hidden" type="button" id="deleteTaskButton">حذف</button>
+      <button class="danger-btn hidden" type="button" id="deleteTaskButton">حذف</button>
     </div>
   </div>
 </div>
@@ -277,7 +369,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 <div class="modal" id="projectsModal">
   <div class="dialog">
     <div class="handle"></div><h2>المشاريع</h2><p class="description">تابع إنجاز ووقت كل مشروع.</p>
-    <div class="field"><label for="projectName">مشروع جديد</label><input id="projectName" placeholder="اسم المشروع…" autocomplete="off"></div>
+    <div class="field"><label>مشروع جديد</label><input id="projectName" placeholder="اسم المشروع…" autocomplete="off"></div>
     <button class="primary" id="addProjectButton">إضافة مشروع</button>
     <div class="section-title"><strong>المشاريع الحالية</strong><span id="projectsCount">0 مشروع</span></div>
     <div id="projectsList"></div>
@@ -287,7 +379,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 
 <div class="modal" id="analyticsModal">
   <div class="dialog">
-    <div class="handle"></div><h2>التحليل والتقرير</h2><p class="description">الإنجاز والوقت الفعلي ومتوسط وقت المهمة.</p>
+    <div class="handle"></div><h2>التحليل والتقرير</h2><p class="description">الإنجاز والوقت الفعلي لكل يوم.</p>
     <div class="stats-grid" id="statsGrid"></div>
     <div class="section-title"><strong>مقارنة الأسبوع</strong><span>الحالي مقابل السابق</span></div>
     <div class="insight" id="weeklyInsight">—</div>
@@ -303,7 +395,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 
 <div class="modal" id="sessionsModal">
   <div class="dialog">
-    <div class="handle"></div><h2>سجل الجلسات</h2><p class="description">كل تشغيل للمؤقت محفوظ كجلسة منفصلة. حذف الجلسة يخصم وقتها من المهمة.</p>
+    <div class="handle"></div><h2>سجل الجلسات</h2><p class="description">حذف الجلسة يخصم وقتها من المهمة.</p>
     <div id="sessionsList" class="stack"></div>
     <div class="actions"><button class="secondary close-modal">إغلاق</button></div>
   </div>
@@ -311,7 +403,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 
 <div class="modal" id="backupsModal">
   <div class="dialog">
-    <div class="handle"></div><h2>النسخ الاحتياطية</h2><p class="description">آخر 7 نسخ محفوظة تلقائيًا ومحليًا.</p>
+    <div class="handle"></div><h2>النسخ الاحتياطية</h2><p class="description">آخر 7 نسخ محفوظة تلقائيًا.</p>
     <div id="backupsList" class="stack"></div>
     <div class="actions"><button class="secondary close-modal">إغلاق</button><button class="primary" id="createBackupButton">حفظ نسخة الآن</button></div>
   </div>
@@ -328,331 +420,43 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 
 <div class="modal" id="moreModal">
   <div class="dialog">
-    <div class="handle"></div><h2>المزيد</h2><p class="description">المظهر والتقرير والنسخ الاحتياطي.</p>
-    <div class="setting-row"><div><strong>التحليل والتقرير</strong><span>وقت كل يوم ومتوسط وقت المهمة</span></div><button class="secondary" id="openAnalyticsButton">فتح</button></div>
+    <div class="handle"></div>
+    <h2>المزيد</h2>
+    <div style="margin-bottom:10px"><span class="version-badge">الإصدار 26 • مهام الأسبوع</span></div>
+    <p class="description">الإعدادات والتقارير والنسخ الاحتياطية.</p>
+    <div class="setting-row"><div><strong>التحليل والتقرير</strong><span>وقت كل يوم ومتوسط المهمة</span></div><button class="secondary" id="openAnalyticsButton">فتح</button></div>
     <div class="setting-row"><div><strong>سجل الجلسات</strong><span>عرض أو حذف جلسات الوقت</span></div><button class="secondary" id="openSessionsButton">فتح</button></div>
     <div class="setting-row"><div><strong>النسخ الاحتياطية</strong><span>آخر 7 نسخ محلية</span></div><button class="secondary" id="openBackupsButton">فتح</button></div>
-    <div class="setting-row"><div><strong>المظهر</strong><span>فاتح أو داكن</span></div><button class="secondary" id="moreThemeButton">تبديل</button></div>
     <div class="setting-row"><div><strong>فحص التطبيق</strong><span>تأكد أن كل شيء سليم</span></div><button class="secondary" id="selfCheckButton">فحص</button></div>
+    <div class="setting-row"><div><strong>المظهر</strong><span>فاتح أو داكن</span></div><button class="secondary" id="moreThemeButton">تبديل</button></div>
     <div class="setting-row">
       <div><strong>اللون الأساسي</strong><span>اختر ستايل التطبيق</span></div>
       <div class="palette">
-        <button class="color-choice" style="--c:#3157E8" data-theme-choice="blue" aria-label="أزرق"></button>
-        <button class="color-choice" style="--c:#168A63" data-theme-choice="green" aria-label="أخضر"></button>
-        <button class="color-choice" style="--c:#7650D8" data-theme-choice="purple" aria-label="بنفسجي"></button>
-        <button class="color-choice" style="--c:#48536A" data-theme-choice="graphite" aria-label="رمادي"></button>
+        <button class="color-choice" style="--c:#3157E8" data-accent-choice="blue" aria-label="أزرق"></button>
+        <button class="color-choice" style="--c:#168A63" data-accent-choice="green" aria-label="أخضر"></button>
+        <button class="color-choice" style="--c:#7650D8" data-accent-choice="purple" aria-label="بنفسجي"></button>
+        <button class="color-choice" style="--c:#48536A" data-accent-choice="graphite" aria-label="رمادي"></button>
       </div>
     </div>
     <div class="setting-row">
       <div><strong>نسخة JSON</strong><span>تصدير أو استيراد البيانات</span></div>
-      <div style="display:flex;gap:7px"><button class="chip" id="exportButton">تصدير</button><button class="chip" id="importButton">استيراد</button></div>
+      <div style="display:flex;gap:7px">
+        <button class="chip" id="exportButton">تصدير</button>
+        <button class="chip" id="importButton">استيراد</button>
+      </div>
     </div>
     <input id="importFile" type="file" accept="application/json" hidden>
-    <div class="actions"><button class="secondary close-modal">إغلاق</button><button class="danger" id="clearDataButton">حذف البيانات</button></div>
+    <div class="actions"><button class="secondary close-modal">إغلاق</button><button class="danger-btn" id="clearDataButton">حذف البيانات</button></div>
   </div>
 </div>
-
-<div class="update-bar" id="updateBar">
-  <span>يتوفر إصدار جديد من التطبيق</span>
-  <button id="updateNowButton">تحديث الآن</button>
-</div>
-
-<div class="toast" id="toast"></div>
 
 <script>
 (function(){
 'use strict';
-
+const VER=26;
 const STORE='weekly_tasks_v3';
 const ACTIVE='weekly_tasks_active_timer_v22';
 const BACKUPS='weekly_tasks_backups_v22';
 const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const SHORT=['س','ح','ن','ث','ر','خ','ج'];
-const PROJECT_COLORS=['#3157E8','#16A66C','#8B5CF6','#E89B18','#E5484D','#0EA5E9'];
-let state=loadState(),selectedDate=dateKey(new Date()),weekOffset=0,calendarOffset=0;
-let editingTaskId=null,editingPriority=0,editingStar=false,editingSubtasks=[],deferredInstall=null;
-
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function defaultState(){return{days:{},projects:[],sessions:[],settings:{theme:'auto',accent:'blue',lastCelebrated:''}}}
-function loadState(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(STORE));
-    if(saved&&saved.days){
-      saved.projects=Array.isArray(saved.projects)?saved.projects:[];
-      saved.sessions=Array.isArray(saved.sessions)?saved.sessions:[];
-      saved.timeLog=Array.isArray(saved.timeLog)?saved.timeLog:[];
-      if(saved.timeLog.length&&!saved.sessions.length){
-        saved.sessions=saved.timeLog.map(x=>({id:x.id||uid(),taskId:x.taskId,taskText:x.taskText||'',key:x.key,seconds:Number(x.seconds||(x.minutes||0)*60||0),startedAt:x.startedAt||Date.now(),endedAt:x.endedAt||Date.now()}));
-      }
-      saved.settings=Object.assign({theme:'auto',accent:'blue',lastCelebrated:''},saved.settings||{});
-      Object.values(saved.days).forEach(tasks=>{
-        if(!Array.isArray(tasks))return;
-        tasks.forEach((t,i)=>{
-          t.id=t.id||uid();t.text=t.text||'مهمة';t.note=t.note||'';t.done=!!t.done;
-          t.priority=Number(t.priority??t.p??0);t.star=!!t.star;t.projectId=t.projectId||'';t.scheduledTime=t.scheduledTime||'';
-          t.estimatedMinutes=Number(t.estimatedMinutes||0);t.timerSeconds=Number(t.timerSeconds||((t.timeSpent||0)*60)||0);
-          t.timeSpent=Math.round(t.timerSeconds/60);t.subtasks=Array.isArray(t.subtasks)?t.subtasks:[];t.order=Number(t.order??i);
-        });
-      });
-      return saved;
-    }
-  }catch(e){}
-  return defaultState();
-}
-function saveState(){localStorage.setItem(STORE,JSON.stringify(state))}
-function saveBackup(){
-  try{
-    const list=JSON.parse(localStorage.getItem(BACKUPS)||'[]');
-    list.unshift({id:uid(),createdAt:Date.now(),data:JSON.stringify(state)});
-    localStorage.setItem(BACKUPS,JSON.stringify(list.slice(0,7)));
-  }catch(e){}
-}
-function listBackups(){try{return JSON.parse(localStorage.getItem(BACKUPS)||'[]')}catch(e){return[]}}
-function dateKey(d){return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function parseDate(k){const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
-function weekStart(d){const r=new Date(d.getFullYear(),d.getMonth(),d.getDate());r.setDate(r.getDate()-((r.getDay()+1)%7));return r}
-function weekDates(offset=weekOffset){const s=weekStart(new Date());s.setDate(s.getDate()+offset*7);return Array.from({length:7},(_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return d})}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function shortDate(d){return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(d)}
-function longDate(k){return new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(parseDate(k))}
-function titleDate(k){return new Intl.DateTimeFormat('ar-EG',{weekday:'long'}).format(parseDate(k))}
-function tasksFor(k){return Array.isArray(state.days[k])?state.days[k]:[]}
-function allTasks(){const out=[];Object.entries(state.days).forEach(([k,tasks])=>{if(Array.isArray(tasks))tasks.forEach(t=>out.push({key:k,task:t}))});return out}
-function sortedTasks(k){return[...tasksFor(k)].sort((a,b)=>{if(a.star!==b.star)return a.star?-1:1;if(a.done!==b.done)return a.done?1:-1;const at=a.scheduledTime||'99:99',bt=b.scheduledTime||'99:99';if(at!==bt)return at.localeCompare(bt);return(a.order||0)-(b.order||0)})}
-function findTask(id){for(const[k,tasks]of Object.entries(state.days)){if(!Array.isArray(tasks))continue;const i=tasks.findIndex(t=>t.id===id);if(i>-1)return{key:k,index:i,task:tasks[i]}}return null}
-function project(id){return state.projects.find(p=>p.id===id)||null}
-function activeTimer(){try{return JSON.parse(localStorage.getItem(ACTIVE))||null}catch(e){return null}}
-function setActiveTimer(v){if(v)localStorage.setItem(ACTIVE,JSON.stringify(v));else localStorage.removeItem(ACTIVE)}
-function taskSeconds(t){let s=Number(t.timerSeconds||0);const a=activeTimer();if(a&&a.taskId===t.id)s+=Math.max(0,Math.floor((Date.now()-a.startedAt)/1000));return s}
-function fmtTimer(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;if(h)return h+'س '+String(m).padStart(2,'0')+'د';if(m)return m+'د '+String(x).padStart(2,'0')+'ث';return x+'ث'}
-function fmtDuration(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);if(h&&m)return h+' ساعة و'+m+' دقيقة';if(h)return h+' ساعة';if(m)return m+' دقيقة';if(s)return s+' ثانية';return'0 دقيقة'}
-function compact(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);if(h)return h+'س '+m+'د';if(m)return m+'د';return s+'ث'}
-function dayTime(k){return tasksFor(k).reduce((sum,t)=>sum+taskSeconds(t),0)}
-function streak(){let n=0,d=new Date();for(let i=0;i<365;i++){const k=dateKey(d),ts=tasksFor(k);if(!ts.length||ts.some(t=>!t.done))break;n++;d.setDate(d.getDate()-1)}return n}
-function priorityColor(p){if(Number(p)===2)return'var(--danger)';if(Number(p)===1)return'var(--warning)';return'var(--line)'}
-function applyAppearance(){
-  const theme=state.settings.theme||'auto';
-  document.documentElement.dataset.theme=theme==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):theme;
-  document.documentElement.dataset.accent=state.settings.accent||'blue';
-  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===(state.settings.accent||'blue')));
-}
-function render(){
-  const today=dateKey(new Date()),dates=weekDates(),keys=dates.map(dateKey);
-  if(!keys.includes(selectedDate))selectedDate=keys[0];
-  document.getElementById('headerDate').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-  document.getElementById('weekLabel').textContent=shortDate(dates[0])+' — '+shortDate(dates[6]);
-  renderDayStrip(dates,today);renderDay(today);renderSummary(keys,today);renderActiveTimer();
-}
-function renderDayStrip(dates,today){
-  document.getElementById('dayStrip').innerHTML=dates.map((d,i)=>{const k=dateKey(d),ts=tasksFor(k),done=ts.filter(t=>t.done).length,status=!ts.length?'':done===ts.length?'full':'part';return`<button class="day-btn ${k===today?'today':''} ${k===selectedDate?'selected':''}" data-select-date="${k}"><span>${SHORT[i]}</span><small>${d.getDate()}</small><i class="dot ${status}"></i></button>`}).join('');
-}
-function renderDay(today){
-  const card=document.getElementById('dayCard');card.classList.remove('slide-in');void card.offsetWidth;card.classList.add('slide-in');
-  const ts=sortedTasks(selectedDate),done=ts.filter(t=>t.done).length,pct=ts.length?Math.round(done/ts.length*100):0,total=dayTime(selectedDate);
-  document.getElementById('dayTitleMain').textContent=titleDate(selectedDate);
-  document.getElementById('dayTitleSub').textContent=longDate(selectedDate);
-  document.getElementById('dayMetrics').innerHTML=(selectedDate===today?'<span class="metric-pill today-tag">اليوم</span>':'')+`<span class="metric-pill">${ts.length?pct+'%':'—'}</span><span class="metric-pill">⏱ ${compact(total)}</span>`;
-  const goals=ts.filter(t=>t.star&&!t.done).slice(0,3);
-  document.getElementById('goalList').innerHTML=goals.map(t=>`<button class="goal-line" data-edit-task="${t.id}"><span>★ ${esc(t.text)}</span></button>`).join('');
-  document.getElementById('taskList').innerHTML=ts.length?ts.map(taskHTML).join(''):`<li class="empty-state"><div class="empty-illustration"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"></rect><path d="M9 9h6M9 13h4"></path></svg></div><strong>اليوم فارغ</strong><p>ابدأ بمهمة صغيرة، أو أضف أول خطوة من هنا.</p><button class="primary" type="button" id="emptyAddButton">إضافة أول مهمة</button></li>`;
-}
-function taskHTML(t){
-  const p=project(t.projectId),a=activeTimer(),running=a&&a.taskId===t.id,sec=taskSeconds(t),subs=Array.isArray(t.subtasks)?t.subtasks:[],doneSubs=subs.filter(x=>x.done).length,b=[];
-  if(t.scheduledTime)b.push(`<span class="badge">الساعة ${esc(t.scheduledTime)}</span>`);
-  if(p)b.push(`<span class="badge">${esc(p.name)}</span>`);
-  if(Number(t.priority)===1)b.push('<span class="badge warning">مهمة</span>');
-  if(Number(t.priority)===2)b.push('<span class="badge danger-badge">عاجلة</span>');
-  if(subs.length)b.push(`<span class="badge success">${doneSubs}/${subs.length} خطوات</span>`);
-  return`<li class="task ${t.done?'done':''} ${t.star?'star':''} ${running?'timer-running':''}" data-task-id="${t.id}" style="--cat:${priorityColor(t.priority)}">
-    <button class="task-check" data-toggle-task="${t.id}"><i><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"></path></svg></i></button>
-    <div class="task-main"><div class="task-text">${t.star?'★ ':''}${esc(t.text)}</div>${t.note?`<div class="task-note">${esc(t.note)}</div>`:''}${b.length?`<div class="task-meta">${b.join('')}</div>`:''}${sec>0||running?`<div class="task-time-line"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v5l3 2"></path></svg><span>${running?'يعمل الآن: ':'استغرق: '}${esc(fmtTimer(sec))}</span></div>`:''}</div>
-    <button class="task-time-button ${running?'running':''}" data-toggle-timer="${t.id}"><svg viewBox="0 0 24 24">${running?'<path d="M9 8h2v8H9zM13 8h2v8h-2z"></path>':'<circle cx="12" cy="12" r="8"></circle><path d="M12 8v5l3 2"></path>'}</svg></button>
-    <button class="task-menu" data-edit-task="${t.id}">•••</button></li>`;
-}
-function renderSummary(keys,today){
-  const ts=keys.flatMap(k=>tasksFor(k)),done=ts.filter(t=>t.done).length,pct=ts.length?Math.round(done/ts.length*100):0,todayTasks=tasksFor(today),todayDone=todayTasks.filter(t=>t.done).length;
-  const c=2*Math.PI*42,circle=document.getElementById('weekCircle');circle.style.strokeDasharray=c;circle.style.strokeDashoffset=c-(c*pct/100);
-  document.getElementById('weekPercent').textContent=pct+'%';
-  document.getElementById('summaryTitle').textContent=pct===100&&ts.length?'أسبوع مكتمل، أحسنت':pct>=60?'تقدم ممتاز هذا الأسبوع':'ابدأ يومك بخطوة واضحة';
-  document.getElementById('summarySub').textContent=ts.length?`أنجزت ${done} من ${ts.length} مهمة`:'أضف مهامك وابدأ تتبع وقتك';
-  document.getElementById('todayDoneStat').textContent=todayDone+'/'+todayTasks.length;
-  document.getElementById('todayTimeStat').textContent=compact(dayTime(today));
-  document.getElementById('streakStat').textContent=streak();
-  if(todayTasks.length&&todayDone===todayTasks.length&&state.settings.lastCelebrated!==today){state.settings.lastCelebrated=today;saveState();const el=document.getElementById('celebration');el.classList.add('show');if(navigator.vibrate)navigator.vibrate([20,30,20]);setTimeout(()=>el.classList.remove('show'),1800)}
-}
-function openTaskDialog(id=null){
-  const f=id?findTask(id):null,t=f?f.task:null;editingTaskId=t?t.id:null;editingPriority=t?Number(t.priority||0):0;editingStar=t?!!t.star:false;editingSubtasks=t?JSON.parse(JSON.stringify(t.subtasks||[])):[];
-  document.getElementById('taskModalTitle').textContent=t?'تعديل المهمة':'مهمة جديدة';
-  document.getElementById('taskText').value=t?t.text:'';document.getElementById('taskNote').value=t?t.note:'';document.getElementById('taskDate').value=f?f.key:selectedDate;document.getElementById('taskTime').value=t?t.scheduledTime:'';document.getElementById('taskEstimate').value=t&&t.estimatedMinutes?t.estimatedMinutes:'';
-  document.getElementById('taskProject').innerHTML='<option value="">بدون مشروع</option>'+state.projects.map(p=>`<option value="${p.id}" ${t&&t.projectId===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
-  document.querySelectorAll('[data-priority]').forEach(b=>b.classList.toggle('active',Number(b.dataset.priority)===editingPriority));
-  updateStarButton();renderSubtasks();document.getElementById('deleteTaskButton').classList.toggle('hidden',!t);openModal('taskModal');setTimeout(()=>document.getElementById('taskText').focus(),100);
-}
-function updateStarButton(){const b=document.getElementById('starTaskButton');b.classList.toggle('active',editingStar);b.textContent=editingStar?'★ مهمة أساسية':'☆ تعيين كمهمة أساسية'}
-function renderSubtasks(){document.getElementById('subtasksContainer').innerHTML=editingSubtasks.length?editingSubtasks.map((s,i)=>`<div class="subtask"><input type="checkbox" ${s.done?'checked':''} data-subtask-check="${i}"><span>${esc(s.text)}</span><button type="button" data-delete-subtask="${i}">×</button></div>`).join(''):'<div class="empty-state" style="padding:6px"><p>لا توجد خطوات فرعية</p></div>'}
-function saveTaskNow(){
-  const text=document.getElementById('taskText').value.trim(),key=document.getElementById('taskDate').value;if(!text||!key){toast('اكتب اسم المهمة وحدد التاريخ');return}
-  const wasEditing=!!editingTaskId;
-  const v={text,note:document.getElementById('taskNote').value.trim(),scheduledTime:document.getElementById('taskTime').value,projectId:document.getElementById('taskProject').value,estimatedMinutes:Number(document.getElementById('taskEstimate').value||0),priority:editingPriority,star:editingStar,subtasks:editingSubtasks};
-  if(editingTaskId){const f=findTask(editingTaskId);if(!f)return;Object.assign(f.task,v);if(f.key!==key){state.days[f.key].splice(f.index,1);if(!state.days[f.key].length)delete state.days[f.key];state.days[key]=state.days[key]||[];f.task.order=state.days[key].length;state.days[key].push(f.task)}}else{state.days[key]=state.days[key]||[];state.days[key].push({id:uid(),...v,done:false,timerSeconds:0,timeSpent:0,order:state.days[key].length,createdAt:Date.now()})}
-  selectedDate=key;saveState();saveBackup();closeModals();render();toast(wasEditing?'تم تحديث المهمة':'تمت إضافة المهمة');
-}
-function quickAdd(text,key){const v=text.trim();if(!v)return;state.days[key]=state.days[key]||[];state.days[key].push({id:uid(),text:v,note:'',done:false,priority:0,star:false,projectId:'',scheduledTime:'',estimatedMinutes:0,timerSeconds:0,timeSpent:0,subtasks:[],order:state.days[key].length,createdAt:Date.now()});selectedDate=key;saveState();render();toast('تمت إضافة المهمة')}
-function toggleTask(id){const f=findTask(id);if(!f)return;f.task.done=!f.task.done;f.task.completedAt=f.task.done?Date.now():null;if(f.task.done){const a=activeTimer();if(a&&a.taskId===id)stopTimer(true)}saveState();if(navigator.vibrate)navigator.vibrate(12);render()}
-function deleteEditingTask(){if(!editingTaskId)return;const f=findTask(editingTaskId);if(!f)return;const removed=f.task,k=f.key,i=f.index;if(activeTimer()?.taskId===editingTaskId)stopTimer(true);state.days[f.key].splice(f.index,1);if(!state.days[f.key].length)delete state.days[f.key];saveState();closeModals();render();toast('تم حذف المهمة',()=>{state.days[k]=state.days[k]||[];state.days[k].splice(i,0,removed);saveState();render()})}
-function startTimer(id){if(activeTimer()?.taskId===id)return false;setActiveTimer({taskId:id,startedAt:Date.now()});return true}
-function stopTimer(save=true){
-  const a=activeTimer();if(!a)return null;let session=null;
-  if(save){const f=findTask(a.taskId);if(f){const endedAt=Date.now(),elapsed=Math.max(0,Math.floor((endedAt-a.startedAt)/1000));f.task.timerSeconds=Number(f.task.timerSeconds||0)+elapsed;f.task.timeSpent=Math.round(f.task.timerSeconds/60);f.task.lastTimedAt=endedAt;session={id:uid(),taskId:f.task.id,taskText:f.task.text,key:f.key,seconds:elapsed,startedAt:a.startedAt,endedAt};state.sessions=Array.isArray(state.sessions)?state.sessions:[];state.sessions.push(session);saveState()}}
-  setActiveTimer(null);return session;
-}
-function toggleTimer(id){const a=activeTimer();if(a&&a.taskId===id){stopTimer(true);toast('تم إيقاف المؤقت وحفظ الوقت');render();return}if(a&&a.taskId!==id)stopTimer(true);if(!findTask(id))return;startTimer(id);if(navigator.vibrate)navigator.vibrate(18);toast('بدأ حساب وقت المهمة');render()}
-function renderActiveTimer(){const bar=document.getElementById('activeTimerBar'),a=activeTimer();if(!a){bar.classList.remove('show');return}const f=findTask(a.taskId);if(!f){setActiveTimer(null);bar.classList.remove('show');return}document.getElementById('activeTimerName').textContent=f.task.text;document.getElementById('activeTimerValue').textContent=fmtTimer(taskSeconds(f.task));bar.classList.add('show')}
-function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';if(id==='calendarModal')renderCalendar();if(id==='projectsModal')renderProjects();if(id==='analyticsModal')renderAnalytics();if(id==='sessionsModal')renderSessions();if(id==='backupsModal')renderBackups()}
-function closeModals(){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''}
-function toast(msg,undo=null){const el=document.getElementById('toast');el.innerHTML='';const s=document.createElement('span');s.textContent=msg;el.appendChild(s);if(undo){const b=document.createElement('button');b.textContent='تراجع';b.onclick=()=>{undo();el.classList.remove('show')};el.appendChild(b)}el.classList.add('show');clearTimeout(el.timer);el.timer=setTimeout(()=>el.classList.remove('show'),2800)}
-function renderCalendar(){const base=new Date(new Date().getFullYear(),new Date().getMonth()+calendarOffset,1),y=base.getFullYear(),m=base.getMonth();document.getElementById('monthLabel').textContent=new Intl.DateTimeFormat('ar-EG',{month:'long',year:'numeric'}).format(base);const first=new Date(y,m,1),start=new Date(first);start.setDate(first.getDate()-((first.getDay()+1)%7));const labels=DAYS.map(d=>`<div class="calendar-label">${d.slice(0,2)}</div>`).join('');const cells=Array.from({length:42},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);const k=dateKey(d),ts=tasksFor(k),done=ts.filter(t=>t.done).length;return`<button class="calendar-day ${d.getMonth()!==m?'other':''} ${k===dateKey(new Date())?'today':''} ${k===selectedDate?'selected':''} ${ts.length?'has-tasks':''} ${ts.length&&done===ts.length?'all-done':''}" data-calendar-date="${k}">${d.getDate()}</button>`}).join('');document.getElementById('calendarGrid').innerHTML=labels+cells}
-function renderProjects(){const items=allTasks();document.getElementById('projectsCount').textContent=state.projects.length+' مشروع';document.getElementById('projectsList').innerHTML=state.projects.length?state.projects.map(p=>{const rel=items.filter(i=>i.task.projectId===p.id),done=rel.filter(i=>i.task.done).length,pct=rel.length?Math.round(done/rel.length*100):0,seconds=rel.reduce((s,i)=>s+taskSeconds(i.task),0);return`<div class="project-card"><div class="project-head"><div class="project-name"><i class="project-dot" style="background:${p.color}"></i><span>${esc(p.name)}</span></div><button class="danger" style="min-height:32px" data-delete-project="${p.id}">حذف</button></div><div class="project-meter"><i style="width:${pct}%;background:${p.color}"></i></div><div class="project-sub">${done}/${rel.length} مهام • ${pct}% • ${fmtDuration(seconds)}</div></div>`}).join(''):'<div class="empty-state"><p>لا توجد مشاريع بعد</p></div>'}
-function addProject(){const input=document.getElementById('projectName'),name=input.value.trim();if(!name){toast('اكتب اسم المشروع');return}state.projects.push({id:uid(),name,color:PROJECT_COLORS[state.projects.length%PROJECT_COLORS.length],createdAt:Date.now()});input.value='';saveState();renderProjects();render();toast('تمت إضافة المشروع')}
-function deleteProject(id){state.projects=state.projects.filter(p=>p.id!==id);allTasks().forEach(i=>{if(i.task.projectId===id)i.task.projectId=''});saveState();renderProjects();render()}
-function renderAnalytics(){const items=allTasks(),tasks=items.map(i=>i.task),done=tasks.filter(t=>t.done).length,timed=items.filter(i=>taskSeconds(i.task)>0),total=items.reduce((s,i)=>s+taskSeconds(i.task),0),avg=timed.length?Math.round(total/timed.length):0,today=dateKey(new Date()),todayTasks=tasksFor(today),todayDone=todayTasks.filter(t=>t.done).length;document.getElementById('statsGrid').innerHTML=`<div class="stat"><strong>${done}</strong><span>مهام منجزة</span></div><div class="stat"><strong>${tasks.length}</strong><span>إجمالي المهام</span></div><div class="stat"><strong>${todayDone}/${todayTasks.length}</strong><span>إنجاز اليوم</span></div><div class="stat"><strong>${compact(dayTime(today))}</strong><span>وقت اليوم</span></div><div class="stat"><strong>${compact(total)}</strong><span>إجمالي الوقت</span></div><div class="stat"><strong>${compact(avg)}</strong><span>متوسط المهمة</span></div>`;
-  const cur=weekDates(0).map(dateKey),prev=weekDates(-1).map(dateKey),cd=cur.flatMap(k=>tasksFor(k)).filter(t=>t.done).length,pd=prev.flatMap(k=>tasksFor(k)).filter(t=>t.done).length,diff=cd-pd;document.getElementById('weeklyInsight').innerHTML=diff>0?`أنت أفضل من الأسبوع السابق بـ <strong>${diff}</strong> مهام منجزة.`:diff<0?`الأسبوع الحالي أقل من السابق بـ <strong>${Math.abs(diff)}</strong> مهام.`:'إنجازك مساوٍ للأسبوع السابق حتى الآن.';
-  const data=[];for(let off=-6;off<=0;off++){const ks=weekDates(off).map(dateKey),w=ks.flatMap(k=>tasksFor(k)),dn=w.filter(t=>t.done).length;data.push({label:off===0?'الحالي':String(Math.abs(off)),pct:w.length?Math.round(dn/w.length*100):0})}document.getElementById('weekBars').innerHTML=data.map(x=>`<div class="week-bar"><div class="week-bar-track"><i style="height:${Math.max(2,x.pct)}%"></i></div><small>${x.label}</small></div>`).join('');
-  renderHeatmap();
-  const rows=Object.keys(state.days).map(k=>({key:k,seconds:dayTime(k)})).filter(r=>r.seconds>0).sort((a,b)=>b.key.localeCompare(a.key)).slice(0,14),max=rows.reduce((m,r)=>Math.max(m,r.seconds),1);document.getElementById('dailyTimeReport').innerHTML=rows.length?rows.map(r=>`<div class="time-report-row"><div class="time-report-top"><span>${longDate(r.key)}</span><span>${fmtDuration(r.seconds)}</span></div><div class="time-report-bar"><i style="width:${Math.max(4,Math.round(r.seconds/max*100))}%"></i></div></div>`).join(''):'<div class="empty-state"><p>اضغط علامة الساعة بجانب أي مهمة لبدء التسجيل.</p></div>';
-}
-function renderHeatmap(){const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dateKey(d))}const buckets={};days.forEach(k=>buckets[k]=Array(12).fill(0));(state.sessions||[]).forEach(s=>{const k=dateKey(new Date(s.endedAt||s.startedAt||Date.now()));if(!buckets[k])return;const h=new Date(s.endedAt||s.startedAt).getHours();buckets[k][Math.floor(h/2)]+=Math.max(1,Math.round((s.seconds||0)/900))});const head='<div class="heat-label"></div>'+Array.from({length:12},(_,i)=>`<div class="heat-label">${i*2}</div>`).join('');const rows=days.map(k=>`<div class="heat-label">${k.slice(5).replace('-','/')}</div>`+buckets[k].map(v=>`<div class="heat-cell ${v>=4?'l3':v>=2?'l2':v>=1?'l1':''}"></div>`).join('')).join('');document.getElementById('heatmap').innerHTML=head+rows}
-function reportText(){const rows=Object.keys(state.days).map(k=>({key:k,seconds:dayTime(k)})).filter(r=>r.seconds>0).sort((a,b)=>b.key.localeCompare(a.key)).slice(0,14);return['تقرير مهام الأسبوع','',...rows.map(r=>longDate(r.key)+': '+fmtDuration(r.seconds))].join('\n')}
-function renderSessions(){const sessions=[...(state.sessions||[])].sort((a,b)=>(b.endedAt||0)-(a.endedAt||0)).slice(0,80);document.getElementById('sessionsList').innerHTML=sessions.length?sessions.map(s=>`<div class="list-item"><div class="list-item-info"><strong>${esc(s.taskText||'مهمة')}</strong><span>${fmtDuration(s.seconds||0)} • ${new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s.endedAt||Date.now()))}</span></div><button class="danger" style="min-height:32px;padding:0 9px;font-size:.65rem" data-delete-session="${s.id}">حذف</button></div>`).join(''):'<div class="empty-state"><p>لا توجد جلسات مسجلة بعد</p></div>'}
-function deleteSession(id){const s=(state.sessions||[]).find(x=>x.id===id);if(s){const f=findTask(s.taskId);if(f){f.task.timerSeconds=Math.max(0,Number(f.task.timerSeconds||0)-Number(s.seconds||0));f.task.timeSpent=Math.round(f.task.timerSeconds/60)}}state.sessions=(state.sessions||[]).filter(x=>x.id!==id);saveState();renderSessions();render();toast('تم حذف الجلسة وخصم وقتها')}
-function renderBackups(){const backups=listBackups();document.getElementById('backupsList').innerHTML=backups.length?backups.map(b=>`<div class="list-item"><div class="list-item-info"><strong>نسخة ${new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(new Date(b.createdAt))}</strong><span>${new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit'}).format(new Date(b.createdAt))}</span></div><button class="primary" style="min-height:32px;padding:0 10px;font-size:.65rem" data-restore-backup="${b.id}">استعادة</button></div>`).join(''):'<div class="empty-state"><p>لا توجد نسخ احتياطية بعد.</p></div>'}
-function restoreBackup(id){const b=listBackups().find(x=>x.id===id);if(!b)return;try{state=Object.assign(defaultState(),JSON.parse(b.data));state.settings=Object.assign({theme:'auto',accent:'blue',lastCelebrated:''},state.settings||{});saveState();applyAppearance();closeModals();render();toast('تمت استعادة النسخة')}catch(e){toast('تعذر استعادة النسخة')}}
-function search(q){q=q.trim().toLowerCase();const res=q?allTasks().filter(i=>i.task.text.toLowerCase().includes(q)||(i.task.note||'').toLowerCase().includes(q)):[];document.getElementById('searchResults').innerHTML=q?res.length?res.slice(0,100).map(i=>`<button class="search-result" data-search-result="${i.task.id}"><strong>${esc(i.task.text)}</strong><span>${longDate(i.key)} • ${i.task.done?'منجزة':'غير منجزة'}</span></button>`).join(''):'<div class="empty-state"><p>لا توجد نتائج مطابقة</p></div>':'<div class="empty-state"><p>ابدأ بكتابة اسم المهمة</p></div>'}
-function showSearchResult(id){const f=findTask(id);if(!f)return;const target=weekStart(parseDate(f.key)),current=weekStart(new Date());weekOffset=Math.round((target-current)/(7*24*60*60*1000));selectedDate=f.key;closeModals();render();setTimeout(()=>document.querySelector(`[data-task-id="${id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),100)}
-function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='weekly-tasks-'+dateKey(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function importData(file){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.days)throw Error();saveBackup();state=Object.assign(defaultState(),x);state.settings=Object.assign({theme:'auto',accent:'blue',lastCelebrated:''},state.settings||{});saveState();applyAppearance();closeModals();render();toast('تم استيراد البيانات')}catch(e){toast('ملف النسخة الاحتياطية غير صالح')}};r.readAsText(file)}
-function clearData(){if(!confirm('هل تريد حذف جميع المهام والمشاريع والأوقات؟'))return;stopTimer(false);saveBackup();state=defaultState();saveState();applyAppearance();closeModals();render();toast('تم حذف جميع البيانات')}
-function toggleTheme(){const cur=document.documentElement.dataset.theme;state.settings.theme=cur==='dark'?'light':'dark';saveState();applyAppearance()}
-function setNav(id){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id)?.classList.add('active')}
-document.addEventListener('click',e=>{
-  if(e.target.closest('.close-modal')||e.target.classList.contains('modal')){closeModals();return}
-  const day=e.target.closest('[data-select-date]');if(day){selectedDate=day.dataset.selectDate;setNav('todayNav');render();return}
-  if(e.target.closest('#emptyAddButton')){openTaskDialog();return}
-  const tog=e.target.closest('[data-toggle-task]');if(tog){toggleTask(tog.dataset.toggleTask);return}
-  const tim=e.target.closest('[data-toggle-timer]');if(tim){toggleTimer(tim.dataset.toggleTimer);return}
-  const edit=e.target.closest('[data-edit-task]');if(edit){openTaskDialog(edit.dataset.editTask);return}
-  const pr=e.target.closest('[data-priority]');if(pr){editingPriority=Number(pr.dataset.priority);document.querySelectorAll('[data-priority]').forEach(b=>b.classList.toggle('active',Number(b.dataset.priority)===editingPriority));return}
-  const sc=e.target.closest('[data-subtask-check]');if(sc){const idx=Number(sc.dataset.subtaskCheck);if(editingSubtasks[idx])editingSubtasks[idx].done=sc.checked;return}
-  const sd=e.target.closest('[data-delete-subtask]');if(sd){editingSubtasks.splice(Number(sd.dataset.deleteSubtask),1);renderSubtasks();return}
-  const cd=e.target.closest('[data-calendar-date]');if(cd){const k=cd.dataset.calendarDate,target=weekStart(parseDate(k)),current=weekStart(new Date());weekOffset=Math.round((target-current)/(7*24*60*60*1000));selectedDate=k;closeModals();setNav('todayNav');render();return}
-  const dp=e.target.closest('[data-delete-project]');if(dp){deleteProject(dp.dataset.deleteProject);return}
-  const sr=e.target.closest('[data-search-result]');if(sr){showSearchResult(sr.dataset.searchResult);return}
-  const th=e.target.closest('[data-theme-choice]');if(th){state.settings.accent=th.dataset.themeChoice;saveState();applyAppearance();return}
-  const ds=e.target.closest('[data-delete-session]');if(ds){deleteSession(ds.dataset.deleteSession);return}
-  const rb=e.target.closest('[data-restore-backup]');if(rb){if(confirm('استعادة هذه النسخة؟ سيتم استبدال البيانات الحالية.'))restoreBackup(rb.dataset.restoreBackup);return}
-},true);
-document.getElementById('quickForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('quickInput');quickAdd(i.value,dateKey(new Date()));i.value=''};
-document.getElementById('dayAddForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('dayAddInput');quickAdd(i.value,selectedDate);i.value=''};
-document.getElementById('previousWeek').onclick=()=>{weekOffset--;selectedDate=dateKey(weekDates()[0]);render()};
-document.getElementById('nextWeek').onclick=()=>{weekOffset++;selectedDate=dateKey(weekDates()[0]);render()};
-document.getElementById('todayNav').onclick=()=>{closeModals();weekOffset=0;selectedDate=dateKey(new Date());setNav('todayNav');render();window.scrollTo({top:0,behavior:'smooth'})};
-document.getElementById('calendarNav').onclick=()=>{setNav('calendarNav');calendarOffset=0;openModal('calendarModal')};
-document.getElementById('addNav').onclick=()=>openTaskDialog();
-document.getElementById('projectsNav').onclick=()=>{setNav('projectsNav');openModal('projectsModal')};
-document.getElementById('moreNav').onclick=()=>{setNav('moreNav');openModal('moreModal')};
-document.getElementById('saveTaskButton').onclick=saveTaskNow;
-document.getElementById('deleteTaskButton').onclick=deleteEditingTask;
-document.getElementById('cancelTaskButton').onclick=closeModals;
-document.getElementById('starTaskButton').onclick=()=>{editingStar=!editingStar;updateStarButton()};
-document.getElementById('addSubtaskButton').onclick=()=>{const i=document.getElementById('subtaskInput'),v=i.value.trim();if(!v)return;editingSubtasks.push({id:uid(),text:v,done:false});i.value='';renderSubtasks()};
-document.getElementById('activeTimerStop').onclick=()=>{stopTimer(true);toast('تم إيقاف المؤقت وحفظ الوقت');render()};
-document.getElementById('previousMonth').onclick=()=>{calendarOffset--;renderCalendar()};
-document.getElementById('nextMonth').onclick=()=>{calendarOffset++;renderCalendar()};
-document.getElementById('calendarTodayButton').onclick=()=>{selectedDate=dateKey(new Date());weekOffset=0;calendarOffset=0;closeModals();setNav('todayNav');render()};
-document.getElementById('addProjectButton').onclick=addProject;
-document.getElementById('searchButton').onclick=()=>{openModal('searchModal');search('');setTimeout(()=>document.getElementById('searchInput').focus(),100)};
-document.getElementById('searchInput').oninput=e=>search(e.target.value);
-document.getElementById('themeButton').onclick=toggleTheme;
-document.getElementById('moreThemeButton').onclick=toggleTheme;
-document.getElementById('openAnalyticsButton').onclick=()=>{closeModals();openModal('analyticsModal')};
-document.getElementById('openSessionsButton').onclick=()=>{closeModals();openModal('sessionsModal')};
-document.getElementById('openBackupsButton').onclick=()=>{closeModals();openModal('backupsModal')};
-document.getElementById('createBackupButton').onclick=()=>{saveBackup();toast('تم حفظ نسخة احتياطية');renderBackups()};
-document.getElementById('shareReportButton').onclick=()=>{const txt=reportText();if(navigator.share)navigator.share({title:'تقرير مهام الأسبوع',text:txt}).catch(()=>{});else navigator.clipboard.writeText(txt).then(()=>toast('تم نسخ التقرير'))};
-document.getElementById('exportButton').onclick=exportData;
-document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''};
-document.getElementById('clearDataButton').onclick=clearData;
-  document.getElementById('selfCheckButton').onclick=()=>{alert(window.__selfCheck())};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
-setInterval(()=>{const a=activeTimer();if(!a)return;const f=findTask(a.taskId);if(!f){setActiveTimer(null);renderActiveTimer();return}renderActiveTimer();const line=document.querySelector(`[data-task-id="${a.taskId}"] .task-time-line span`);if(line)line.textContent='يعمل الآن: '+fmtTimer(taskSeconds(f.task));const today=dateKey(new Date());document.getElementById('todayTimeStat').textContent=compact(dayTime(today));const ts=tasksFor(selectedDate),done=ts.filter(t=>t.done).length,pct=ts.length?Math.round(done/ts.length*100):0;document.getElementById('dayMetrics').innerHTML=(selectedDate===today?'<span class="metric-pill today-tag">اليوم</span>':'')+`<span class="metric-pill">${ts.length?pct+'%':'—'}</span><span class="metric-pill">⏱ ${compact(dayTime(selectedDate))}</span>`},1000);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installButton').classList.add('show')});
-document.getElementById('installButton').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installButton').classList.remove('show')};
-let swReg=null,refreshing=false;
-function showUpdateBar(){document.getElementById('updateBar').classList.add('show')}
-if('serviceWorker'in navigator){
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload()});
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').then(reg=>{
-      swReg=reg;
-      if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBar();
-      reg.addEventListener('updatefound',()=>{
-        const nw=reg.installing;if(!nw)return;
-        nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdateBar()});
-      });
-      setInterval(()=>reg.update(),60*60*1000);
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update()});
-    }).catch(()=>{});
-  });
-}
-document.getElementById('updateNowButton').onclick=()=>{
-  document.getElementById('updateBar').classList.remove('show');
-  if(swReg&&swReg.waiting)swReg.waiting.postMessage({type:'SKIP_WAITING'});
-  else location.reload();
-};
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(state.settings.theme==='auto')applyAppearance()});
-(function autoBackup(){const k='weekly_tasks_last_auto_backup_v22',today=dateKey(new Date());if(localStorage.getItem(k)!==today){saveBackup();localStorage.setItem(k,today)}})();
-  /* === 1. استمرار المؤقت بعد إغلاق التطبيق === */
-(function timerRecovery(){
-  const a=activeTimer();
-  if(!a)return;
-  const f=findTask(a.taskId);
-  if(!f){setActiveTimer(null);return}
-  const elapsed=Math.floor((Date.now()-a.startedAt)/1000);
-  if(elapsed>6*3600){
-    const keep=confirm('المؤقت كان شغالًا '+fmtDuration(elapsed)+' وأنت خارج التطبيق.\n\nاضغط «موافق» لحفظ الوقت، أو «إلغاء» لتجاهله.');
-    if(keep){stopTimer(true)}else{setActiveTimer(null)}
-    render();
-  }
-})();
-
-/* === 2. سجل الأخطاء داخل التطبيق === */
-window.addEventListener('error',function(ev){
-  try{
-    const log=JSON.parse(localStorage.getItem('weekly_tasks_errors')||'[]');
-    log.unshift({msg:String(ev.message||''),src:String(ev.filename||''),line:ev.lineno||0,at:Date.now()});
-    localStorage.setItem('weekly_tasks_errors',JSON.stringify(log.slice(0,20)));
-  }catch(e){}
-});
-
-/* === 3. فحص سريع + نسخة قبل التحديث === */
-window.__selfCheck=function(){
-  const results=[];
-  try{localStorage.setItem('__t','1');localStorage.removeItem('__t');results.push('التخزين: سليم')}catch(e){results.push('التخزين: خطأ')}
-  results.push('المهام: '+allTasks().length);
-  results.push('النسخ الاحتياطية: '+listBackups().length);
-  results.push('الجلسات: '+((state.sessions||[]).length));
-  results.push('المؤقت الجاري: '+(activeTimer()?'نعم':'لا'));
-  const errs=(()=>{try{return JSON.parse(localStorage.getItem('weekly_tasks_errors')||'[]')}catch(e){return[]}})();
-  results.push('أخطاء مسجلة: '+errs.length);
-  return results.join('\n');
-};
-window.addEventListener('beforeunload',function(){
-  const k='weekly_tasks_last_session_backup',now=Date.now();
-  try{if(now-Number(localStorage.getItem(k)||0)>3600000){saveBackup();localStorage.setItem(k,String(now))}}catch(e){}
-});
-applyAppearance();render();
-})();
-</script>
-</body>
-</html>
+const PROJECT_COLORS
